@@ -190,12 +190,41 @@ namespace DK61SE
             }
         }
 
+        // ---- aggiornamenti: "" mai controllato, check, none, new, down, open, offline, bad
+
+        string update = ""; Release found; int percent;
+        void SetUpdate(string s) { update = s; PushState(); }
+
+        public void CheckUpdate()
+        {
+            if (update == "check" || update == "down") return;
+            found = null; SetUpdate("check");
+            Task.Run(() => Updater.Latest()).ContinueWith(t => Post(() =>
+            {
+                if (t.IsFaulted) { _ = t.Exception; SetUpdate("offline"); return; }
+                found = t.Result; var mine = Updater.Normal(typeof(App).Assembly.GetName().Version);
+                SetUpdate(found != null && found.Version > mine ? "new" : "none");
+            }));
+        }
+
+        /// <summary>Scarica, controlla e apre il setup. È il setup a chiedere conferma, chiudere questo programma e sostituirlo.</summary>
+        public void InstallUpdate()
+        {
+            var u = found; if (u == null || (update != "new" && update != "bad" && update != "offline" && update != "open")) return;
+            percent = 0; SetUpdate("down");
+            Task.Run(() => { var path = Updater.Download(u, p => Post(() => { percent = p; if (p % 5 == 0) PushState(); })); Updater.Run(path, u); }).ContinueWith(t => Post(() =>
+            {
+                if (!t.IsFaulted) { SetUpdate("open"); return; }
+                SetUpdate(t.Exception.GetBaseException() is DamagedException ? "bad" : "offline");
+            }));
+        }
+
         // ---- interfaccia
 
         public object State => new Dictionary<string, object>
         {
             ["dev"] = board.State, ["name"] = board.Name ?? "", ["pid"] = board.Pid.ToString("X4"), ["fw"] = board.Firmware ?? "", ["rival"] = rival,
-            ["sus"] = engine.Suspended, ["auto"] = Autostart.On, ["sim"] = Sim, ["hook"] = hook.Active, ["ver"] = Info.Version
+            ["sus"] = engine.Suspended, ["auto"] = Autostart.On, ["sim"] = Sim, ["hook"] = hook.Active, ["upd"] = update, ["updVer"] = found?.Text ?? "", ["updPct"] = percent, ["ver"] = Info.Version
         };
         public void PushState() => form?.Send("state", State);
         void PushData() => form?.Send("data", Settings.data);

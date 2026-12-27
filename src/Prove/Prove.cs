@@ -114,6 +114,23 @@ static class Prove
         finally { Directory.Delete(tmp, true); L.Current = "it"; }
     }
 
+    static void Aggiornamenti()
+    {
+        string J(string tag = "v1.3", string name = null, string url = null, string dig = null, string size = "10", string extra = "") => "{\"tag_name\":\"" + tag + "\"" + extra + ",\"assets\":[{\"name\":\"altro.exe\"},{\"name\":\"" + (name ?? "DK61SE-setup-" + tag + ".exe") + "\",\"size\":" + size + ",\"digest\":\"" + (dig ?? "sha256:" + new string('a', 64)) + "\",\"browser_download_url\":\"" + (url ?? "https://github.com/Cavepale/DK61SE/releases/download/" + tag + "/DK61SE-setup-" + tag + ".exe") + "\"}]}";
+        var ok1 = Updater.Parse(J()); Eq("versione letta", ok1.Text + " " + ok1.Size, "1.3 10"); Eq("1.10 è più nuova di 1.9", Updater.Parse(J("v1.10")).Version > Updater.Parse(J("v1.9")).Version, true);
+        Eq("1.3 e 1.3.0 uguali", ok1.Version > Updater.Normal(new Version("1.3.0.0")), false); Eq("1.3.1 più nuova", Updater.Parse(J("v1.3.1")).Text, "1.3.1");
+        foreach (var x in new Dictionary<string, string> { ["altro sito"] = J(url: "https://esempio.test/DK61SE-setup-v1.3.exe"), ["altro repository"] = J(url: "https://github.com/altri/DK61SE/releases/download/v1.3/DK61SE-setup-v1.3.exe"), ["http"] = J(url: "http://github.com/Cavepale/DK61SE/releases/download/v1.3/DK61SE-setup-v1.3.exe"), ["senza impronta"] = J(dig: ""), ["impronta strana"] = J(dig: "md5:abc"), ["enorme"] = J(size: "999999999999"), ["vuoto"] = J(size: "0"), ["nome diverso"] = J(name: "x.exe"), ["tag strano"] = J("v1.3/../x"), ["bozza"] = J(extra: ",\"draft\":true"), ["anteprima"] = J(extra: ",\"prerelease\":true"), ["nessun file"] = "{\"tag_name\":\"v9.9\",\"assets\":[]}", ["altro json"] = "{}" }) Eq("rifiutato: " + x.Key, Updater.Parse(x.Value), null);
+        var f = Path.GetTempFileName(); try { File.WriteAllText(f, "abc"); var u = new Release { Size = 3, Sha256 = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" }; Eq("impronta giusta", Updater.Matches(f, u), true); File.WriteAllText(f, "abd"); Eq("un byte diverso: rifiutato", Updater.Matches(f, u), false); bool stopped = false; try { Updater.Run(f, u); } catch (DamagedException) { stopped = true; } Eq("file alterato: non si apre", stopped, true); } finally { File.Delete(f); }
+    }
+
+    /// <summary>Prova in rete, a parte: scarica l'ultima versione pubblicata senza aprirla.</summary>
+    static int InRete()
+    {
+        var u = Updater.Latest(); Console.WriteLine($"ultima: {u.Text}, {u.Size} byte"); int p = 0; var f = Updater.Download(u, x => p = x); Console.WriteLine($"scaricato e verificato: {File.Exists(f)}, {p}%"); Updater.Discard(f);
+        u.Sha256 = new string('0', 64); try { Updater.Download(u, null); Console.WriteLine("NO: impronta falsa accettata"); return 1; } catch (DamagedException) { Console.WriteLine("impronta falsa: rifiutato"); }
+        return 0;
+    }
+
     static void Dati()
     {
         L.Current = "it";
@@ -176,8 +193,9 @@ static class Prove
 
     static int Main(string[] a)
     {
+        if (a.Length > 0 && a[0] == "rete") return InRete();
         if (a.Length > 0) return Invio.Run() ? 0 : 1;
-        foreach (var t in new Action[] { Tasti, Snap, Scorciatoie, Casuali, Lingue, Dati, Usb, MacroProve, Velocita }) { var w = Stopwatch.StartNew(); int b = bad, o = ok; try { t(); } catch (Exception e) { bad++; Console.WriteLine("ERRORE " + e); } Console.WriteLine($"{(bad == b ? "ok " : "NO ")} {t.Method.Name}: {ok - o} controlli, {w.ElapsedMilliseconds} ms"); }
+        foreach (var t in new Action[] { Tasti, Snap, Scorciatoie, Casuali, Lingue, Aggiornamenti, Dati, Usb, MacroProve, Velocita }) { var w = Stopwatch.StartNew(); int b = bad, o = ok; try { t(); } catch (Exception e) { bad++; Console.WriteLine("ERRORE " + e); } Console.WriteLine($"{(bad == b ? "ok " : "NO ")} {t.Method.Name}: {ok - o} controlli, {w.ElapsedMilliseconds} ms"); }
         Console.WriteLine($"\n{ok} superati, {bad} falliti"); return bad == 0 ? 0 : 1;
     }
 }

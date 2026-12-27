@@ -76,6 +76,8 @@ namespace DK61SE
                 case "confirm": app.Confirm(); break;
                 case "forget": app.Forget(); break;
                 case "github": Info.OpenGitHub(); break;
+                case "check": app.CheckUpdate(); break;
+                case "install": app.InstallUpdate(); break;
                 case "factory": app.Factory(); break;
                 // Le finestre di Windows si aprono dopo aver finito con il messaggio, altrimenti l'interfaccia si bloccherebbe.
                 case "export": BeginInvoke((Action)app.Export); break;

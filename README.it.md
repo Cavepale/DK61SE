@@ -16,7 +16,7 @@ Programma per Windows che sostituisce il software originale della tastiera DIERY
 - **Luci**: i 19 effetti della tastiera, con luminosità e velocità. I colori li decide la tastiera, come nel programma originale.
 - **Profili**: quanti ne vuoi, ognuno con i suoi tasti, le sue coppie e le sue luci. Le macro invece sono in comune.
 
-Ci sono anche il tema chiaro e quello scuro, l'avvio con Windows, annulla e ripeti, e l'esportazione dei profili in un file.
+Ci sono anche il pulsante per gli aggiornamenti in Impostazioni, il tema chiaro e quello scuro, l'avvio con Windows, annulla e ripeti, e l'esportazione dei profili in un file.
 
 | Snap Key | Macro |
 | --- | --- |
@@ -69,7 +69,7 @@ Solo tre messaggi, ricavati studiando il software originale. Tutto il resto vien
 | `07 F1 00 00 00 00 00 00` | Chiede la versione del firmware |
 | `07 F0 AA 00 00 00 00 00` | Ripristina le luci di fabbrica |
 
-Il firmware non viene mai modificato e non si installano driver. I tasti che premi non vengono salvati (a parte quelli che registri tu in una macro) e il programma non manda dati a nessuno. WebView2 di Microsoft può collegarsi a Microsoft per i suoi aggiornamenti.
+Il firmware non viene mai modificato e non si installano driver. I tasti che premi non vengono salvati (a parte quelli che registri tu in una macro) e il programma non manda dati a nessuno. Va in rete solo quando premi **Verifica aggiornamenti** in Impostazioni: chiede a GitHub l'ultima versione di questo repository e, se vuoi, scarica il setup. Il file viene aperto solo se la sua impronta SHA-256 è quella pubblicata da GitHub. WebView2 di Microsoft può collegarsi a Microsoft per i suoi aggiornamenti.
 
 La tastiera viene cercata tra i dispositivi USB con codice produttore `1A2C`, interfaccia 1, raccolta 7.
 
@@ -99,6 +99,12 @@ Per provare il programma senza avere la tastiera, avvia `DK61SE.exe --simula`: t
 ## Rimuoverlo
 
 Impostazioni di Windows, App, DK61SE, Disinstalla. Ti chiede se tenere profili e macro.
+
+## Licenza
+
+MIT con Commons Clause, vedi [LICENSE](LICENSE) (fa fede il testo inglese). Puoi usare, modificare e condividere il programma gratis, anche al lavoro. Non puoi venderlo, né vendere un prodotto il cui valore viene soprattutto da lui, nemmeno se l'hai modificato. Se lo condividi, lascia il testo della licenza.
+
+I file di WebView2 sono di Microsoft e hanno [la loro licenza](testi/WebView2-LICENSE.txt).
 
 ## Autore
 

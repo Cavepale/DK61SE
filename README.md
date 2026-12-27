@@ -16,7 +16,7 @@ A Windows app that replaces the original software for the DIERYA DK61SE keyboard
 - **Lighting**: the keyboard's 19 effects, with brightness and speed. The keyboard picks the colors, as with the original software.
 - **Profiles**: as many as you like, each with its own keys, pairs and lighting. Macros are shared between them.
 
-There is also a light and a dark theme, start with Windows, undo and redo, and export of your profiles to a file.
+There is also an update button in Settings, a light and a dark theme, start with Windows, undo and redo, and export of your profiles to a file.
 
 | Snap Key | Macros |
 | --- | --- |
@@ -71,7 +71,7 @@ Only three messages, worked out by studying the original software. Anything else
 | `07 F1 00 00 00 00 00 00` | Ask for the firmware version |
 | `07 F0 AA 00 00 00 00 00` | Restore factory lighting |
 
-The firmware is never changed and no drivers are installed. The keys you press aren't saved (except the ones you record in a macro) and the app doesn't send data to anyone. Microsoft's WebView2 may contact Microsoft for its own updates.
+The firmware is never changed and no drivers are installed. The keys you press aren't saved (except the ones you record in a macro) and the app doesn't send data to anyone. The app only goes online when you press **Check for updates** in Settings: it asks GitHub for the latest release of this repository and, if you want it, downloads the setup. The file is opened only if its SHA-256 matches the one published by GitHub. Microsoft's WebView2 may contact Microsoft for its own updates.
 
 The app looks for a USB device with vendor ID `1A2C`, interface 1, collection 7.
 
@@ -103,6 +103,12 @@ Code comments are in Italian.
 ## Remove it
 
 Windows Settings, Apps, DK61SE, Uninstall. It asks whether to keep your profiles and macros.
+
+## License
+
+MIT with Commons Clause, see [LICENSE](LICENSE). You can use, change and share the app for free, at work too. You can't sell it, or sell a product whose value comes mostly from it, even if you changed it. If you share it, keep the license text.
+
+The WebView2 files belong to Microsoft and have [their own license](testi/WebView2-LICENSE.txt).
 
 ## Author
 

@@ -1,10 +1,10 @@
 DK61SE - keyboard app
-Version 1.2 - github.com/Cavepale
+Version 1.3 - github.com/Cavepale
 ==================================
 
 INSTALL
 1. Close or uninstall the old keyboard software: the two interfere with each other.
-2. Open DK61SE-setup-v1.2.exe and press Install. Windows may warn that the publisher is unknown: the app has no paid digital signature.
+2. Open DK61SE-setup-v1.3.exe and press Install. Windows may warn that the publisher is unknown: the app has no paid digital signature.
 
 FIRST RUN, ONE STEP AT A TIME
 1. Connect the keyboard with the USB cable. "Found..." appears at the top. Nothing is sent to the keyboard until you confirm.
@@ -25,7 +25,11 @@ Some games forbid macros or Snap Key and may kick or ban you. Using them is your
 
 WHAT IT DOESN'T DO
 It doesn't change the firmware, install drivers, record what you type or send data to anyone.
+It goes online only when you press Check for updates in Settings, to look for new versions on GitHub.
 The window uses Microsoft WebView2, which may contact Microsoft for its own updates.
+
+LICENSE
+MIT with Commons Clause: free to use, change and share, but not to sell. Full text in LICENSE.txt.
 
 REMOVE IT
 Windows Settings, Apps, DK61SE, Uninstall. It asks whether to keep your profiles and macros.
