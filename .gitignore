@@ -1,0 +1,10 @@
+# Compilazione
+bin/
+obj/
+pacchetto/
+strumenti/
+
+# Materiale di lavoro e programmi di altri, da non ridistribuire
+bozza-grafica/
+SnapKey.exe
+DIERYA-DK61SE-setup-*.zip

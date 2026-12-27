@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>DK61SE</title>
+<style>
+/* Hallmark · genre: modern-minimal · shape: app screen · theme: custom · idea: "uno strumento di precisione attorno alla tastiera nera" · signature: la DK61SE che riceve i tasti trascinati · redesign: full */
+:root{
+--font:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--font-key:"Segoe UI Variable Small","Segoe UI",sans-serif;
+--bg:#121417;--panel:#1b1e22;--raise:#262a30;--hover:#2f343b;--well:#0e1013;--line:#2b3037;--edge:#737d89;--ink:#f0f2f5;--soft:#a5aeb9;
+--acc:#4cc2ff;--on-acc:#04202f;--tint:#1a3342;--bad:#ff8f85;--good:#5fd39a;--warn:#f1c265;--shadow:0 12px 32px #0008;
+--cap:#2a2d32;--cap-hi:#34383e;--cap-side:#17191c;--case:#0c0d0f;--case-hi:#34383f;--legend:#eceff3;--legend2:#9aa3ae;--cap-acc:#164257;--cap-acc-side:#0b2836;--cap-on:#7fd4ff;--cap-hov:#434850;--cap-hov2:#363a41;--cap-acc-hov:#1d526b;--scrim:#000a;--off:#6d7681;
+color-scheme:dark}
+[data-theme=light]{--bg:#e9ebee;--panel:#fafbfc;--raise:#eceff2;--hover:#e0e4e9;--well:#fff;--line:#d9dde2;--edge:#78828d;--ink:#171a1e;--soft:#535d68;--acc:#0068a8;--on-acc:#fff;--tint:#d9ebf6;--bad:#b3261e;--good:#147447;--warn:#845500;--scrim:#1a223080;--off:#8b949e;--shadow:0 12px 32px #1a22302e;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;height:100%}
+body{background:var(--bg);color:var(--ink);font:13.5px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:20px;font-weight:600;letter-spacing:-.01em}h2{font-size:14.5px;font-weight:600}h3{font-size:13px;font-weight:600}h1,h2{text-wrap:balance}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.soft{color:var(--soft)}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+::selection{background:var(--acc);color:var(--on-acc)}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);height:100vh;gap:12px;padding:12px}
+.nav,.panel,.top{background:var(--panel);border-radius:8px}
+/* navigazione */
+.nav{display:flex;flex-direction:column;padding:12px;min-height:0;overflow-y:auto}
+.dev{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;background:var(--raise);border-radius:6px;padding:8px;margin-bottom:12px}
+.dev b{display:block;font-size:14px;font-weight:600}.dev small{font-size:12px;color:var(--good)}.dev.off small{color:var(--bad)}.dev.ask small{color:var(--warn)}
+.tiny{display:grid;gap:1.5px;background:var(--case);border-radius:4px;padding:4px;box-shadow:inset 0 0 0 1px var(--case-hi)}.tiny div{display:flex;gap:1.5px}.tiny i{height:4px;border-radius:1px;background:var(--legend2);flex:var(--w)}
+.nav h3{font-weight:400;font-size:12px;color:var(--soft);padding:12px 12px 4px}
+.it{display:flex;align-items:center;gap:12px;width:100%;height:40px;padding:0 12px;border-radius:6px;font-weight:500;color:var(--soft)}
+.it:hover{background:var(--raise);color:var(--ink)}.it[aria-current]{background:var(--raise);color:var(--ink);font-weight:600}.it[aria-current] svg{color:var(--acc)}
+.foot{margin-top:auto;padding:16px 12px 0;font-size:12px;color:var(--soft)}.msg .gap{flex:1}.lk{color:var(--acc);font-size:12px;padding:4px 0}.lk:hover{text-decoration:underline}
+input[type=checkbox],input[type=radio]{accent-color:var(--acc);width:16px;height:16px;margin:0}
+/* colonna principale */
+.col{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.top{display:flex;align-items:center;gap:8px;padding:8px;position:relative;z-index:5}
+.pick{display:flex;align-items:center;gap:12px;height:40px;min-width:230px;padding:0 12px 0 8px;border-radius:6px}.pick:hover,.pick[aria-expanded=true]{background:var(--raise)}
+.pick b{flex:1;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mono{width:28px;height:28px;border-radius:6px;background:var(--tint);color:var(--acc);display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.menu{position:absolute;top:calc(100% - 2px);left:8px;width:300px;background:var(--raise);border-radius:8px;box-shadow:var(--shadow);padding:4px}
+.menu ul{max-height:320px;overflow-y:auto}.menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:4px 8px;border-radius:5px}.menu button:hover{background:var(--hover)}.menu button[aria-pressed=true]{color:var(--acc)}
+.menu span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.menu hr{border:0;border-top:1px solid var(--line);margin:4px}
+.gap{flex:1}
+.chip{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;color:var(--soft);font-weight:500;white-space:nowrap}
+.chip::before{content:"";width:26px;height:14px;border-radius:7px;background:radial-gradient(circle at 7px 7px,var(--edge) 4px,transparent 4.7px);box-shadow:inset 0 0 0 1.5px var(--edge)}
+.chip[aria-checked=true]{color:var(--ink)}.chip[aria-checked=true]::before{background:radial-gradient(circle at 19px 7px,var(--on-acc) 4px,transparent 4.7px) var(--acc);box-shadow:none}.chip:hover{background:var(--raise)}
+.bar{width:1px;height:20px;background:var(--line);margin:0 4px}
+.ib{width:32px;height:32px;border-radius:6px;display:grid;place-items:center;color:var(--soft);flex:none}.ib:hover:not(:disabled){background:var(--hover);color:var(--ink)}.ib:disabled{color:var(--line);background:none;cursor:not-allowed}.ib svg{width:16px;height:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 12px;border-radius:6px;background:var(--raise);font-weight:600;white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--hover)}.btn:active:not(:disabled){background:var(--line)}.btn:disabled{color:var(--off);background:color-mix(in oklab,var(--raise) 55%,var(--panel));cursor:not-allowed}.btn svg{width:15px;height:15px}
+.btn.go{background:var(--acc);color:var(--on-acc)}.btn.go:hover:not(:disabled){background:color-mix(in oklab,var(--acc) 86%,var(--ink))}
+.btn.bad{color:var(--bad)}.btn.live{background:var(--bad);color:var(--bg)}
+.msg{background:var(--tint);border-radius:8px;padding:8px 16px;display:flex;align-items:center;gap:12px}.msg.w{color:var(--warn);background:var(--panel)}
+main{min-height:0;flex:1;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.h{display:flex;align-items:center;gap:12px;min-height:36px;padding:0 4px;flex:none}
+.grid{display:grid;gap:12px;flex:1;min-height:270px}
+.panel{padding:16px;min-width:0;min-height:0;display:flex;flex-direction:column}
+.panel>header{display:flex;align-items:center;gap:8px;min-height:32px;margin-bottom:12px;flex:none}.panel>header h2{flex:1}
+.scroll{overflow-y:auto;min-height:0;flex:1}
+.row{display:flex;align-items:center;gap:12px}.wrap{flex-wrap:wrap}
+.sw{display:inline-flex;align-items:center;gap:12px;min-height:32px}.sw::after{content:"";width:34px;height:18px;border-radius:9px;flex:none;background:radial-gradient(circle at 9px 9px,var(--ink) 5.5px,transparent 6.2px) var(--hover);box-shadow:inset 0 0 0 1px var(--edge)}
+.sw[aria-checked=true]::after{background:radial-gradient(circle at 25px 9px,var(--on-acc) 5.5px,transparent 6.2px) var(--acc);box-shadow:none}.sw.full{width:100%;justify-content:space-between}
+input[type=text],input[type=number],input[type=search],select{background:var(--well);border:1px solid var(--line);border-radius:6px;height:32px;padding:0 12px;min-width:0}
+input[type=text]:hover,input[type=number]:hover,input[type=search]:hover,select:hover{border-color:var(--edge)}
+input:focus-visible,select:focus-visible{outline-offset:-1px}
+input[type=number]{width:76px;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;height:20px;background:none;width:100%;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--acc) var(--v),var(--hover) var(--v))}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:var(--ink);margin-top:-6px;border:3px solid var(--acc)}
+kbd{font:600 12px var(--font-key);background:var(--raise);border-radius:4px;padding:4px 8px;white-space:nowrap}
+/* tastiera */
+.stage{flex:none;display:flex;justify-content:center;padding:4px 0 8px}
+.kb{width:min(100%,860px);padding:10px 10px 12px;border-radius:10px;background:var(--case);box-shadow:inset 0 0 0 1px var(--case-hi),inset 0 -3px 0 var(--cap-side),var(--shadow)}
+.kr{display:flex}
+.k{flex:0 0 calc(var(--w)*100%/15);min-width:0;height:clamp(36px,3.9vw,52px);padding:1.5px;color:var(--legend);--top:var(--cap);--hi:var(--cap-hi);--side:var(--cap-side)}
+.k>span{position:relative;display:block;height:100%;border-radius:5px;background:var(--side);padding:1px 3px 5px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hi) 60%,transparent)}
+.k>span>span{position:relative;display:grid;place-items:center;height:100%;border-radius:4px;background:linear-gradient(180deg,var(--hi),var(--top));font:600 13px/1.1 var(--font-key);overflow:hidden;padding:0 2px;text-align:center}
+.k em{font-style:normal;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.k.m em{font-size:11.5px;font-weight:500}
+.k sup{position:absolute;top:3px;left:5px;font-size:9.5px;line-height:1;font-weight:500;color:var(--legend2)}
+button.k:hover:not(:disabled){--hi:var(--cap-hov);--top:var(--cap-hov2)}.k:disabled{cursor:default}.k.fn{color:var(--legend2)}
+.k.x{--top:var(--cap-acc);--hi:var(--cap-acc);--side:var(--cap-acc-side);color:var(--cap-on)}button.k.x:hover:not(:disabled){--hi:var(--cap-acc-hov);--top:var(--cap-acc-hov)}.k.x em{font-size:11.5px}.k.x sup{color:var(--cap-on)}
+.k.no em{text-decoration:line-through}
+.k[aria-pressed=true]>span,.k.drop>span{box-shadow:0 0 0 2px var(--cap-on)}.k:focus-visible{outline-offset:-1px;border-radius:7px}
+.k.down>span{transform:translateY(1px)}.kb.sus .k.x{--top:var(--cap);--hi:var(--cap-hi);--side:var(--cap-side);color:var(--legend2)}
+.kb.lit .k{--g:hsl(var(--hue) 100% 64%);color:color-mix(in srgb,var(--g) calc(var(--l)*100%),var(--legend2))}
+.kb.lit .k>span{box-shadow:0 0 calc(9px*var(--l)) calc(1.5px*var(--l)) var(--g)}
+/* catalogo tasti */
+.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{height:32px;padding:0 12px;border-radius:6px;font-weight:500;color:var(--soft)}.tabs button:hover{background:var(--raise);color:var(--ink)}.tabs [aria-pressed=true]{background:var(--raise);color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--acc)}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;align-content:start;padding:2px}.cat.wide{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))}
+.tk{height:40px;border-radius:6px;background:var(--raise);font-weight:500;text-align:center;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:grab}.tk:hover{background:var(--hover)}.tk[aria-pressed=true]{background:var(--tint);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.mods{display:flex;gap:4px}.mods button{height:28px;padding:0 10px;border-radius:5px;background:var(--raise);font-weight:500;font-size:12.5px}.mods button:hover{background:var(--hover)}.mods [aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
+.big{display:flex;align-items:center;gap:12px;margin-bottom:16px}.big .kc{min-width:56px;height:52px}
+.kc{display:inline-block;height:32px;min-width:34px;border-radius:5px;background:var(--cap-side);color:var(--legend);padding:1px 3px 4px;font:600 13px var(--font-key)}.kc>span{display:grid;place-items:center;height:100%;border-radius:4px;padding:0 8px;background:linear-gradient(180deg,var(--cap-hi),var(--cap));white-space:nowrap}
+.kc.x{background:var(--cap-acc-side);color:var(--cap-on)}.kc.x>span{background:var(--cap-acc)}
+.g-keys{grid-template-columns:264px minmax(0,1fr)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin-bottom:16px}.facts dd{margin:0;font-weight:600;overflow-wrap:anywhere}.facts dt{color:var(--soft)}
+/* elenchi */
+.li{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:4px 12px;border-radius:6px;font-weight:500}.li:hover{background:var(--raise)}.li[aria-pressed=true]{background:var(--raise);font-weight:600;box-shadow:inset 2px 0 0 var(--acc)}
+.li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.li small{color:var(--soft);font-size:12px;font-weight:400}
+.g-mac{grid-template-columns:212px minmax(0,1fr) 264px}
+.st{display:grid;grid-template-columns:18px 28px 74px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;padding:0 4px;border-bottom:1px solid var(--line)}
+.st:hover{background:var(--raise)}.st .n{color:var(--soft);font-variant-numeric:tabular-nums;text-align:right}.st .grip{color:var(--edge);cursor:grab;display:grid}.st .grip svg{width:14px;height:14px}
+.st.on{background:var(--tint)}.st.over{box-shadow:inset 0 2px 0 var(--acc)}.st.t>span:nth-child(3){color:var(--soft)}
+.empty{display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;flex:1;color:var(--soft);padding:24px}.empty p{max-width:40ch}
+.sec{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--line)}.sec:last-child{border:0;margin:0}.sec h3,.sec h2{margin-bottom:8px;font-size:13px}
+.opt{display:grid;grid-template-columns:16px 1fr;gap:0 12px;padding:6px 0;cursor:pointer;align-items:center}.opt small{grid-column:2;color:var(--soft);font-size:12.5px}
+.g-snap,.g-two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:16px;align-items:center;min-height:52px;border-bottom:1px solid var(--line)}.pair .kc{height:36px;min-width:38px}.pair.off>.row:first-child{opacity:.45}
+.kc.dn{transform:translateY(1px);filter:brightness(1.25)}
+.fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;align-content:start}
+.fx button{height:36px;padding:0 12px;border-radius:6px;font-weight:500}.fx button:hover{background:var(--raise)}.fx [aria-pressed=true]{background:var(--acc)!important;color:var(--on-acc);font-weight:600}
+.sl{display:grid;grid-template-columns:1fr auto;gap:4px;margin-bottom:20px}.sl input{grid-column:1/-1}.sl output{font-variant-numeric:tabular-nums;color:var(--soft)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:4px 8px;height:44px;border-bottom:1px solid var(--line);font-weight:400}th{color:var(--soft);font-size:12.5px;height:32px}td.r{text-align:right;white-space:nowrap}td .row{justify-content:flex-end;gap:4px}
+tr.cur td:first-child{box-shadow:inset 2px 0 0 var(--acc)}tbody tr:hover td{background:var(--raise)}td.gh{height:36px;padding-top:12px;font-weight:600}tbody tr:hover td.gh{background:none}
+.err{color:var(--bad);font-size:12.5px}
+.seg{display:inline-flex;background:var(--well);border-radius:6px;padding:2px}.seg button{height:28px;padding:0 12px;border-radius:5px;font-weight:500;color:var(--soft)}.seg [aria-pressed=true]{background:var(--hover);color:var(--ink);font-weight:600}
+dialog{border:0;border-radius:10px;background:var(--panel);color:var(--ink);width:400px;padding:24px;box-shadow:var(--shadow)}dialog::backdrop{background:var(--scrim)}
+.toast{position:fixed;z-index:9;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:600;padding:8px 16px;border-radius:6px;box-shadow:var(--shadow)}
+@media(max-width:1080px){.app{grid-template-columns:64px minmax(0,1fr)}.nav{padding:8px}.nav h3,.it span,.dev div:last-child,.foot{display:none}.dev{grid-template-columns:1fr;padding:4px}.it{justify-content:center;padding:0}.g-mac{grid-template-columns:180px minmax(0,1fr)}.g-mac>:last-child{grid-column:1/-1}.g-keys{grid-template-columns:200px minmax(0,1fr)}.chip{padding:0 6px}.pick{min-width:0;flex:0 1 180px}.top{gap:4px}.gap{min-width:0}}
+@media(max-width:780px){.app{height:auto;grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}.nav{flex-direction:row;overflow-x:auto}.dev{display:none}.it{min-width:44px}.top{flex-wrap:wrap}.pick{min-width:0;flex:1}.grid{grid-template-columns:minmax(0,1fr)!important}.panel{max-height:none}.scroll{max-height:420px}.kb{padding:4px}.k{height:34px;padding:1px}.k>span{padding:0 1px 3px}.k>span>span{font-size:10px}.k.m em,.k.x em{font-size:8.5px}.k sup{display:none}.pair{grid-template-columns:auto 1fr auto}.pair .out{display:none}}
+</style>
+</head>
+<body>
+<div class="app"><nav class="nav" id="nav" aria-label="Sezioni"></nav><div class="col"><div class="top" id="top"></div><div id="msg" role="status" hidden></div><main id="main"></main></div></div>
+<dialog id="dlg"><h2>Ripristinare le luci di fabbrica?</h2><p class="soft" style="margin:8px 0 24px">La tastiera torna all’effetto con cui è uscita di fabbrica. Profili e macro salvati sul PC restano.</p><div class="row" style="justify-content:flex-end"><button class="btn" id="no">Annulla</button><button class="btn bad" id="yes">Ripristina luci</button></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),clone=o=>JSON.parse(JSON.stringify(o));
+const IC={kb:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>',snap:'<path d="M8 4 4 8l4 4M4 8h16M16 12l4 4-4 4M20 16H4"/>',mac:'<path d="M4 6h10M4 12h7M4 18h7M16 11l5 3.5-5 3.5z"/>',sun:'<circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',prof:'<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v10"/>',set:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>',undo:'<path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3"/>',redo:'<path d="m16 5 4 4-4 4M20 9H10a5 5 0 0 0 0 10h3"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',down:'<path d="m6 9 6 6 6-6"/>',up:'<path d="m6 15 6-6 6 6"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',bin:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',play:'<path d="m7 5 12 7-12 7z"/>',rec:'<circle cx="12" cy="12" r="6" fill="currentColor"/>',stop:'<rect x="7" y="7" width="10" height="10" rx="1" fill="currentColor"/>',grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/>',pen:'<path d="m4 20 1-4L16 5l3 3L8 19z"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const parse=s=>s.split(' ').map(k=>{const[a,w]=k.split(':');return[a,+w||1]});
+const ROWS=[parse('Esc 1 2 3 4 5 6 7 8 9 0 - = Backspace:2'),parse('Tab:1.5 Q W E R T Y U I O P [ ] \\:1.5'),parse("Caps:1.75 A S D F G H J K L ; ' Enter:2.25"),parse('Shift:2.25 Z X C V B N M , . / Shift:2.75'),parse('Ctrl:1.25 Win:1.25 Alt:1.25 Spazio:6.25 Alt:1.25 Menu:1.25 Ctrl:1.25 Fn:1.25')];
+const UP={1:'!',2:'@',3:'#',4:'$',5:'%',6:'^',7:'&',8:'*',9:'(',0:')','-':'_','=':'+','[':'{',']':'}','\\':'|',';':':',"'":'"',',':'<','.':'>','/':'?'};
+const POS=[];ROWS.forEach((r,y)=>{let x=0;r.forEach(([k,w],i)=>{POS.push({id:y+'-'+i,k,x:(x+w/2)/15,y:y/4});x+=w})});
+const label=id=>{const[y,x]=id.split('-');return ROWS[y][x][0]},side=id=>{const k=label(id);return POS.filter(p=>p.k==k).length>1?k+(+id.split('-')[1]<3?' sinistro':' destro'):k};
+const CATS={Caratteri:['key',[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890-=[]\\;\',./']],Funzione:['key',['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12','Esc','Tab','Caps','Enter','Spazio','Backspace','Ctrl','Shift','Alt','Win','Menu']],Navigazione:['key',['Freccia su','Freccia giù','Freccia sinistra','Freccia destra','Canc','Ins','Home','Fine','Pag su','Pag giù','Stamp']],Multimedia:['media',['Volume su','Volume giù','Muto','Play/Pausa','Brano dopo','Brano prima','Calcolatrice','Posta','Browser','Questo PC']],Macro:['macro',[]]};
+const SHORT={'Volume su':'Vol +','Volume giù':'Vol −','Play/Pausa':'Play','Brano dopo':'Succ.','Brano prima':'Prec.','Calcolatrice':'Calc','Questo PC':'PC','Freccia su':'↑','Freccia giù':'↓','Freccia sinistra':'←','Freccia destra':'→',Disattivato:'Off'};
+const FX=['Fisso','Respiro','Mare','Onda','Fioritura','Cometa','Collisione','Increspature','Istantaneo','Ombra','Volo casuale','Mulino a vento','Tempesta rotante','Scansione laterale','Scansione progressiva','Stelle','Fuoco incrociato','Cascata colorata','Flusso neon'];
+const MODES=[['last','Vince l’ultimo premuto','Cambi direzione all’istante'],['first','Vince il primo premuto','Il secondo aspetta che lasci il primo'],['none','Si annullano','Con tutti e due premuti non parte niente']];
+const prof=(name,map,fx,b,s,sn,key)=>({name,map,lit:false,fx,b,s,key,on:{map:true,macro:true},snap:{on:sn,mode:'last',pairs:[{a:'2-1',b:'2-3',on:true},{a:'1-2',b:'2-2',on:true}]}});
+/* D: profili e macro (annullabili). O: preferenze. ST: stato che arriva dal programma. S: stato della finestra */
+let D,O,ST;const post=(t,v)=>chrome.webview.postMessage({t,v});let sentD='',paused=false;
+const sync=()=>{const j=JSON.stringify(D);if(j!=sentD){sentD=j;post('data',D)}},pause=()=>{const v=document.hasFocus()&&(S.cap!=null||S.page=='Snap Key');if(v!=paused){paused=v;post('pause',v)}};
+const S={page:'Tasti',sel:'2-0',cat:null,q:'',mods:[],mac:0,menu:false,cap:null,err:null,pick:null,delay:'real',ms:50};
+const P=()=>D.profiles[D.p],M=()=>D.macros[S.mac],past=[],future=[];
+const commit=()=>{past.push(clone(D));if(past.length>60)past.shift();future.length=0};
+const travel=(a,b)=>{if(!a.length)return;b.push(clone(D));D=a.pop();S.mac=Math.max(0,Math.min(S.mac,D.macros.length-1));S.cap=S.pick=S.err=null};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)};
+const MODK=['Ctrl','Alt','Shift','Win'];
+const nameOf=e=>{const c=e.code||'';if(/^Key/.test(c))return c[3];if(/^Digit/.test(c))return c[5];return({Space:'Spazio',Escape:'Esc',ShiftLeft:'Shift',ShiftRight:'Shift',ControlLeft:'Ctrl',ControlRight:'Ctrl',AltLeft:'Alt',AltRight:'Alt',MetaLeft:'Win',MetaRight:'Win',CapsLock:'Caps',ContextMenu:'Menu',Delete:'Canc',Insert:'Ins',End:'Fine',PageUp:'Pag su',PageDown:'Pag giù',ArrowUp:'Freccia su',ArrowDown:'Freccia giù',ArrowLeft:'Freccia sinistra',ArrowRight:'Freccia destra',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/'})[c]||e.key};
+const combo=e=>[e.ctrlKey&&'Ctrl',e.altKey&&'Alt',e.shiftKey&&'Shift',e.metaKey&&'Win',nameOf(e)].filter(Boolean).join(' + ');
+const sw=(id,l,v,c='',a='')=>`<button class="sw ${c}" role="switch" id="${id}" aria-checked="${!!v}" ${a}>${l}</button>`,kc=(t,c='',d='')=>`<span class="kc ${c}" ${d}><span>${esc(t)}</span></span>`;
+const shorts=()=>[{g:'Generali',id:'g:sus',n:'Sospendi o riattiva tutto',o:D.keys,k:'sus'},{id:'g:snap',n:'Accendi o spegni Snap Key',o:D.keys,k:'snap'},{id:'g:next',n:'Passa al profilo dopo',o:D.keys,k:'next'},...D.macros.map((m,i)=>({g:i?'':'Avvia una macro',id:'m:'+i,n:m.name,o:m,k:'key'})),...D.profiles.map((p,i)=>({g:i?'':'Passa a un profilo',id:'p:'+i,n:p.name,o:p,k:'key'}))];
+const keyBtn=s=>S.cap==s.id?'<span class="row"><b style="color:var(--acc)">Premi i tasti</b><span class="soft">Esc annulla</span></span>':`<span class="row">${s.o[s.k]?`<kbd>${esc(s.o[s.k])}</kbd>`:'<span class="soft">Nessuna</span>'}<button class="ib" data-short="${s.id}" aria-label="Cambia scorciatoia: ${esc(s.n)}" title="Cambia">${ic('pen')}</button><button class="ib" data-clear="${s.id}" aria-label="Togli scorciatoia: ${esc(s.n)}" title="Togli" ${s.o[s.k]?'':'disabled'}>${ic('x')}</button></span>`;
+const errOf=id=>S.err?.id==id?`<p class="err" role="alert">${esc(S.err.t)}</p>`:'';
+
+const NAV=[['Tastiera',[['Tasti','kb'],['Snap Key','snap'],['Macro','mac'],['Luci','sun']]],['Programma',[['Profili','prof'],['Impostazioni','set']]]];
+const navH=()=>`<div class="dev ${{ready:'',found:'ask',none:'off'}[ST.dev]}"><div class="tiny" aria-hidden="true">${ROWS.map(r=>`<div>${r.map(k=>`<i style="--w:${k[1]}"></i>`).join('')}</div>`).join('')}</div><div><b>DK61SE</b><small>${ST.sim?'Simulazione':{ready:'Collegata',found:'Da confermare',none:'Non trovata'}[ST.dev]}</small></div></div>${NAV.map(([g,a])=>`<h3>${g}</h3>${a.map(([n,i])=>`<button class="it" data-n="${n}" title="${n}" ${n==S.page?'aria-current="page"':''}>${ic(i)}<span>${n}</span></button>`).join('')}`).join('')}<div class="foot">Versione ${esc(ST.ver)}<br><button class="lk" id="github" title="Apri github.com/Cavepale nel browser">github.com/Cavepale</button></div>`;
+const topH=()=>{const p=P();return `<button class="pick" id="menu" aria-expanded="${S.menu}" aria-haspopup="true"><span class="mono">${esc(p.name[0].toUpperCase())}</span><b>${esc(p.name)}</b>${ic('down')}</button>
+${S.menu?`<div class="menu"><ul>${D.profiles.map((q,i)=>`<li><button data-p="${i}" aria-pressed="${i==D.p}"><span class="mono" style="flex:none">${esc(q.name[0].toUpperCase())}</span><span>${esc(q.name)}</span><small class="soft">${esc(q.key)}</small></button></li>`).join('')}</ul><hr><button id="newp">${ic('plus')}<span>Nuovo profilo</span></button><button data-n="Profili">${ic('prof')}<span>Gestisci profili</span></button></div>`:''}
+<div class="gap"></div><button class="chip" role="switch" id="t-map" aria-checked="${p.on.map}">Tasti modificati</button><button class="chip" role="switch" id="t-snap" aria-checked="${p.snap.on}">Snap Key</button><button class="chip" role="switch" id="t-macro" aria-checked="${p.on.macro}">Macro</button><div class="bar"></div><button class="ib" id="undo" aria-label="Annulla" title="Annulla (Ctrl + Z)" ${past.length?'':'disabled'}>${ic('undo')}</button><button class="ib" id="redo" aria-label="Ripeti" title="Ripeti (Ctrl + Y)" ${future.length?'':'disabled'}>${ic('redo')}</button><button class="btn" id="sus">${ST.sus?'Riattiva':'Sospendi'}</button>`};
+function kb(kind){const p=P();return `<div class="stage"><div class="kb ${kind=='lit'?'lit':''} ${ST.sus?'sus':''}" id="kb">${ROWS.map((r,y)=>`<div class="kr">${r.map(([k,w],x)=>{const id=y+'-'+x,m=kind=='map'&&p.map[id],q=kind=='snap'&&p.snap.pairs.find(q=>q.a==id||q.b==id),fn=k=='Fn',hot=(m&&(m[0]=='macro'?p.on.macro:p.on.map))||(q&&q.on&&p.snap.on)||(S.pick&&S.pick==id);
+ const top=m?m[0]=='macro'?'Macro':SHORT[m[1]]||m[1]:k,sup=m?k:kind=='snap'?'':UP[k]||'',in2=`<span><span>${sup?`<sup>${esc(sup)}</sup>`:''}<em>${esc(top)}</em></span></span>`,cls=`k ${k.length>1&&!m?'m':''} ${hot?'x':''} ${m?.[0]=='off'?'no':''} ${fn&&kind!='lit'?'fn':''}`;
+ return kind=='lit'?`<div class="${cls}" style="--w:${w};--l:0;--hue:0">${in2}</div>`:`<button class="${cls}" style="--w:${w}" data-k="${id}" ${fn||(kind=='snap'&&S.pick==null)?'disabled':''} ${kind=='map'?`aria-pressed="${id==S.sel}"`:''} aria-label="${esc(side(id)+(m?', ora fa '+m[1]:''))}" title="${fn?'Il PC non vede il tasto Fn: non si può modificare':esc(m?side(id)+': '+m[1]:side(id))}">${in2}</button>`}).join('')}</div>`).join('')}</div></div>`}
+
+function catalog(){const cur=P().map[S.sel],q=S.q.trim().toLowerCase(),cat=S.cat||(cur?.[0]=='macro'?'Macro':cur?.[0]=='media'?'Multimedia':cur?.[0]=='key'?Object.keys(CATS).find(c=>CATS[c][1].includes(cur[1]))||'Caratteri':'Caratteri');
+ const all=Object.entries(CATS).flatMap(([c,[t,a]])=>(c=='Macro'?D.macros.map(m=>m.name):a).map(v=>[c,t,v]));
+ const list=q?all.filter(a=>a[2].toLowerCase().includes(q)):all.filter(a=>a[0]==cat),wide=list.some(a=>a[2].length>5);
+ return {cat,html:list.length?`<div class="cat ${wide?'wide':''}">${list.map(([,t,v])=>{const now=t=='key'&&S.mods.length?[...S.mods,v].join(' + '):v;return `<button class="tk" draggable="true" data-v="${esc(v)}" data-ty="${t}" aria-pressed="${cur?.[1]==now}">${esc(v)}</button>`}).join('')}</div>`:`<div class="empty"><p>${q?'Nessun tasto con questo nome.':'Non hai ancora macro. Creane una nella sezione Macro.'}</p></div>`}}
+function pTasti(){const k=side(S.sel),c=P().map[S.sel],g=catalog();return `<div class="h"><h1>Tasti</h1></div>${kb('map')}<div class="grid g-keys"><section class="panel"><header><h2>${esc(k)}</h2></header><div class="big">${kc(label(S.sel))}${c?`${ic('redo').replace(/<path.*/,'<path d="M4 12h15M13 6l6 6-6 6"/></svg>')}${kc(c[0]=='macro'?'Macro':SHORT[c[1]]||c[1],'x')}`:''}</div><dl class="facts" style="margin-top:0"><dt>Ora fa</dt><dd>${esc(c?c[1]:label(S.sel))}</dd><dt>Tipo</dt><dd>${c?({key:'Altro tasto',combo:'Combinazione',media:'Multimedia',macro:'Macro',off:'Spento'})[c[0]]:'Originale'}</dd></dl><div class="row wrap" style="margin-top:auto;gap:8px"><button class="btn" id="off" ${c?.[0]=='off'?'disabled':''}>Disattiva</button><button class="btn" id="reset" ${c?'':'disabled'}>Originale</button></div></section>
+<section class="panel"><header style="flex-wrap:wrap"><div class="tabs" style="flex:1" role="group" aria-label="Categorie">${Object.keys(CATS).map(n=>`<button data-cat="${n}" aria-pressed="${!S.q&&n==g.cat}">${n}</button>`).join('')}</div><input type="search" id="q" placeholder="Cerca un tasto" aria-label="Cerca un tasto" value="${esc(S.q)}" style="width:150px"></header><div class="row wrap" style="margin-bottom:12px;gap:8px"><span class="soft">Insieme a</span><div class="mods" role="group" aria-label="Tasti da tenere premuti">${MODK.map(m=>`<button data-mod="${m}" aria-pressed="${S.mods.includes(m)}">${m}</button>`).join('')}</div><div class="gap"></div><button class="btn" id="capk">${S.cap=='key'?'Premi ora…':'Premi sulla tastiera'}</button></div><div class="scroll" id="cat">${g.html}</div><p class="soft" style="padding-top:8px;font-size:12.5px">Clicca per assegnare a ${esc(k)}, oppure trascina su un tasto qualsiasi.</p></section></div>`}
+function pSnap(){const s=P().snap;return `<div class="h"><h1>Snap Key</h1></div>${kb('snap')}<div class="grid g-snap"><section class="panel"><header><h2>Coppie di tasti</h2>${S.pick==null?`<button class="btn" id="addpair">${ic('plus')}Aggiungi coppia</button>`:`<b style="color:var(--acc)">${S.pick===''?'Clicca il primo tasto':'Ora il tasto opposto a '+esc(label(S.pick))}</b><button class="btn" id="nopick">Annulla</button>`}</header>${errOf('pair')}<div class="scroll">${s.pairs.map((q,i)=>`<div class="pair ${q.on&&s.on?'':'off'}" data-pair="${i}"><span class="row" style="gap:4px">${kc(label(q.a),'',`data-kk="${esc(label(q.a))}"`)}${kc(label(q.b),'',`data-kk="${esc(label(q.b))}"`)}</span><span class="out soft">Tienili premuti per provare</span>${sw('pr-'+i,'',q.on,'',`aria-label="Coppia ${esc(label(q.a)+' e '+label(q.b))}"`)}<button class="ib" data-delpair="${i}" aria-label="Elimina coppia ${esc(label(q.a)+' e '+label(q.b))}" title="Elimina">${ic('bin')}</button></div>`).join('')||'<div class="empty"><p>Nessuna coppia. Aggiungine una con due tasti opposti, come A e D.</p></div>'}</div></section>
+<section class="panel"><header><h2>Quando li premi insieme</h2></header><div class="scroll"><div class="sec" role="radiogroup" aria-label="Quando li premi insieme">${MODES.map(([v,n,d])=>`<label class="opt"><input type="radio" name="mode" value="${v}" ${s.mode==v?'checked':''}><b style="font-weight:600">${n}</b><small>${d}</small></label>`).join('')}</div><p style="color:var(--warn)">Alcuni giochi online la vietano: Counter-Strike 2, per esempio, ti espelle dalla partita. Usarla è una tua scelta, a tuo rischio.</p></div></section></div>`}
+function pMacro(){const m=M(),rec=S.cap=='rec';if(!m)return `<div class="h"><h1>Macro</h1></div><section class="panel" style="flex:1"><div class="empty"><p>Una macro è una fila di tasti che il PC preme al posto tuo.</p><button class="btn go" id="newm">${ic('plus')}Nuova macro</button></div></section>`;
+ const uses=D.profiles.flatMap(p=>Object.entries(p.map).filter(([,v])=>v[0]=='macro'&&v[1]==m.name).map(([k])=>[side(k),p.name])),id='m:'+S.mac;
+ return `<div class="h"><h1>Macro</h1><div class="gap"></div><span style="color:var(--warn);font-size:12.5px">Alcuni giochi online vietano le macro: usarle è a tuo rischio.</span></div><div class="grid g-mac"><section class="panel"><header><h2>Le tue macro</h2><button class="ib" id="newm" aria-label="Nuova macro" title="Nuova macro">${ic('plus')}</button></header><div class="scroll" id="ml">${D.macros.map((a,i)=>`<button class="li" data-m="${i}" aria-pressed="${i==S.mac}"><span>${esc(a.name)}</span><small>${a.steps.length}</small></button>`).join('')}</div></section>
+ <section class="panel"><header><input type="text" id="mname" value="${esc(m.name)}" maxlength="24" aria-label="Nome della macro" style="flex:1;font-weight:600;max-width:240px"><div class="gap"></div><button class="btn ${rec?'live':''}" id="rec">${ic(rec?'stop':'rec')}${rec?'Ferma':'Registra'}</button><button class="btn" id="play" ${m.steps.length&&!rec?'':'disabled'}>${ic('play')}Prova</button></header>
+ ${rec?'<p style="color:var(--bad);font-weight:600;margin-bottom:8px">Sto registrando: premi i tasti nell’ordine che vuoi.</p>':''}
+ ${m.steps.length?`<div class="scroll" id="steps">${m.steps.map((s,i)=>`<div class="st ${s[0]=='w'?'t':''}" data-s="${i}"><span class="grip" draggable="true" title="Trascina per spostare">${ic('grip')}</span><span class="n">${i+1}</span><span>${{d:'Premi',u:'Rilascia',w:'Aspetta'}[s[0]]}</span><span>${s[0]=='w'?`<input type="number" min="0" max="10000" value="${s[1]}" aria-label="Attesa in millisecondi, passaggio ${i+1}"> <span class="soft">ms</span>`:kc(s[1])}</span><span class="row" style="gap:0"><button class="ib" data-mv="-1" aria-label="Sposta su" title="Sposta su" ${i?'':'disabled'}>${ic('up')}</button><button class="ib" data-mv="1" aria-label="Sposta giù" title="Sposta giù" ${i<m.steps.length-1?'':'disabled'}>${ic('down')}</button><button class="ib" data-rm aria-label="Togli" title="Togli">${ic('x')}</button></span></div>`).join('')}</div>`:`<div class="empty"><p>${rec?'I passaggi compaiono qui.':'Premi Registra e digita i tasti: compaiono qui, uno per riga.'}</p></div>`}
+ <div class="row wrap" style="padding-top:12px;gap:8px"><button class="btn" id="addk">${ic('plus')}${S.cap=='step'?'Premi il tasto…':'Tasto'}</button><button class="btn" id="addw">${ic('plus')}Attesa</button><div class="gap"></div><button class="btn" id="clr" ${m.steps.length?'':'disabled'}>Svuota</button></div></section>
+ <section class="panel"><div class="scroll"><div class="sec"><h3>Attese quando registri</h3>${[['real','Come le digiti'],['fix','Sempre uguali'],['no','Nessuna']].map(([v,n])=>`<label class="opt"><input type="radio" name="delay" value="${v}" ${S.delay==v?'checked':''}><span>${n}${v=='fix'?` <input type="number" id="dms" min="0" max="10000" value="${S.ms}" aria-label="Attesa fissa in millisecondi" style="margin-left:4px;width:62px"> <span class="soft">ms</span>`:''}</span></label>`).join('')}<button class="btn" id="same" style="margin-top:8px" ${m.steps.some(s=>s[0]=='w')?'':'disabled'}>Porta tutte a ${S.ms} ms</button></div>
+ <div class="sec"><h3>Ripetizioni</h3><label class="row"><input type="number" id="rep" min="1" max="999" value="${m.rep}" aria-label="Numero di ripetizioni"><span class="soft">${m.rep==1?'volta':'volte'}</span></label></div>
+ <div class="sec"><h3>Scorciatoia</h3><p class="soft" style="margin-bottom:8px">Premila di nuovo per fermare la macro.</p>${keyBtn(shorts().find(s=>s.id==id))}${errOf(id)}</div>
+ <div class="sec"><h3>Assegnata a</h3>${uses.map(u=>`<p>${esc(u[0])} <span class="soft">nel profilo ${esc(u[1])}</span></p>`).join('')||'<p class="soft">Nessun tasto. La assegni dalla sezione Tasti.</p>'}</div>
+ <div class="sec row" style="gap:8px"><button class="btn" id="dupm">Duplica</button><button class="btn bad" id="delm">Elimina</button></div></div></section></div>`}
+const vol=(id,max,v)=>`<input type="range" id="${id}" min="0" max="${max}" value="${v}" style="--v:${v/max*100}%">`,SP=['Lenta','Media','Veloce'];
+function pLuci(){const p=P();return `<div class="h"><h1>Luci</h1></div>${kb('lit')}<div class="grid g-two"><section class="panel"><header><h2>Effetto</h2></header><div class="scroll"><div class="fx" role="group" aria-label="Effetto">${FX.map((f,i)=>`<button data-fx="${i}" aria-pressed="${p.lit&&i==p.fx}">${f}</button>`).join('')}</div></div></section><section class="panel"><header><h2>Regolazioni</h2></header><label class="sl"><span>Luminosità</span><output>${p.b} su 5</output>${vol('b',5,p.b)}</label>${p.lit&&p.fx?`<label class="sl"><span>Velocità</span><output>${SP[p.s]}</output>${vol('s',2,p.s)}</label>`:''}${p.lit?'':'<p>In questo profilo non hai ancora scelto un effetto: la tastiera tiene le luci che ha adesso.</p>'}<p class="soft" style="margin-top:auto">L’anteprima è indicativa: movimento e colori veri li decide la tastiera.</p></section></div>`}
+function pProf(){return `<div class="h"><h1>Profili</h1><div class="gap"></div><button class="btn go" id="newp">${ic('plus')}Nuovo profilo</button></div><section class="panel" style="flex:1"><div class="scroll"><table><thead><tr><th>Nome</th><th>Contenuto</th><th>Scorciatoia</th><th></th></tr></thead><tbody>${D.profiles.map((p,i)=>{const n=Object.keys(p.map).length;return `<tr class="${i==D.p?'cur':''}"><td><input type="text" data-pn="${i}" value="${esc(p.name)}" maxlength="24" aria-label="Nome del profilo" style="font-weight:600;width:100%;max-width:220px"></td><td class="soft">${n?n:'Nessun'} ${n>1?'tasti modificati':'tasto modificato'}, Snap Key ${p.snap.on?'acceso':'spento'}, ${p.lit?'luci '+FX[p.fx]:'luci non scelte'}</td><td>${p.key?`<kbd>${esc(p.key)}</kbd>`:'<span class="soft">Nessuna</span>'}</td><td class="r"><span class="row">${i==D.p?'<b style="color:var(--acc);padding:0 12px">In uso</b>':`<button class="btn" data-p="${i}">Usa</button>`}<button class="ib" data-dup="${i}" aria-label="Duplica ${esc(p.name)}" title="Duplica">${ic('copy')}</button><button class="ib" data-del="${i}" aria-label="Elimina ${esc(p.name)}" title="${D.profiles.length<2?'Serve almeno un profilo':'Elimina'}" ${D.profiles.length<2?'disabled':''}>${ic('bin')}</button></span></td></tr>`}).join('')}</tbody></table></div></section>`}
+function pImp(){return `<div class="h"><h1>Impostazioni</h1></div><div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)"><section class="panel"><div class="scroll"><div class="sec"><h2 class="t">Tema</h2><div class="seg" role="group" aria-label="Tema">${[['light','Chiaro'],['dark','Scuro'],['sys','Come Windows']].map(([v,n])=>`<button data-th="${v}" aria-pressed="${O.theme==v}">${n}</button>`).join('')}</div></div><div class="sec"><h2 class="t">Avvio</h2>${sw('auto','Apri all’avvio di Windows',ST.auto,'full')}${sw('tray','Parti ridotto vicino all’orologio',O.tray,'full')}<p class="soft" style="margin-top:8px">Macro, Snap Key e tasti modificati funzionano solo a programma aperto.</p></div><div class="sec"><h2 class="t">Giochi online</h2><p>Tutto resta attivo anche mentre giochi.</p><p style="color:var(--warn);margin-top:8px">Alcuni giochi vietano macro o Snap Key e possono espellerti o bannarti. Usarle è una tua scelta, a tuo rischio.</p></div><div class="sec"><h2 class="t">Copia di sicurezza</h2><div class="row"><button class="btn"  id="export">Esporta tutto</button><button class="btn" id="import">Importa</button></div></div><div class="sec"><h2 class="t">Tastiera</h2><p class="soft" style="margin-bottom:8px">${ST.dev=='none'?'DK61SE non trovata':esc(`${ST.name||'Tastiera senza nome'}, codice ${ST.pid}${ST.fw?', firmware '+ST.fw:''}`)}</p><div class="row wrap" style="gap:8px"><button class="btn bad" id="fab" ${ST.dev=='ready'?'':'disabled'}>Ripristina luci di fabbrica</button>${ST.dev=='ready'&&!ST.sim?'<button class="btn" id="forget">Non è questa</button>':''}</div></div></div></section>
+<section class="panel"><header><h2>Scorciatoie</h2></header><div class="scroll" id="sc"><table><tbody>${shorts().map(s=>`${s.g?`<tr><td class="gh" colspan="2">${s.g}</td></tr>`:''}<tr><td>${esc(s.n)}${errOf(s.id)}</td><td class="r">${keyBtn(s)}</td></tr>`).join('')}</tbody></table></div></section></div>`}
+const PAGES={Tasti:pTasti,'Snap Key':pSnap,Macro:pMacro,Luci:pLuci,Profili:pProf,Impostazioni:pImp};
+function draw(focus){const a=document.activeElement,at=a&&['k','p','n','cat','mod','v','m','fx','th','short','pn'].find(k=>a.dataset?.[k]!=null),f=focus||(a?.id?'#'+a.id:at?`[data-${at}="${CSS.escape(a.dataset[at])}"]`:null),sc=$$('.scroll[id],main').map(e=>[e.id,e.scrollTop]);
+ document.documentElement.dataset.theme=O.theme=='sys'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):O.theme;
+ $('#nav').innerHTML=navH();$('#top').innerHTML=topH();$('#main').innerHTML=PAGES[S.page]();
+ const n=$('#msg'),w=ST.rival?'È aperto anche il vecchio programma della tastiera (ShinetekTools). Chiudilo: due programmi insieme si disturbano.':ST.dev=='none'?'DK61SE non trovata. Collegala con il cavo USB: puoi intanto preparare profili e macro.':ST.dev=='found'?`Ho trovato “${ST.name||'tastiera senza nome'}” (codice ${ST.pid}). È la tua DK61SE? Finché non confermi non le invio niente.`:'';
+ n.hidden=!w&&!ST.sus;n.className='msg'+(w?' w':'');n.innerHTML=w?`<span>${esc(w)}</span><div class="gap"></div>${!ST.rival&&ST.dev=='found'?'<button class="btn go" id="confirm">Sì, è la mia</button>':''}`:'Tutto sospeso: la tastiera funziona come appena comprata.';
+ sc.forEach(([i,t])=>{const e=$('#'+i);if(e)e.scrollTop=t});held.clear();
+ if(f){const e=$(f);e?.focus({preventScroll:true});if(focus&&e?.select)e.select()}if(S.page=='Luci')lights();sync();pause()}
+
+const TAU=Math.PI*2,fr=v=>v-Math.floor(v),h1=n=>fr(Math.sin(n*127.1)*43758.5),cl=v=>Math.max(0,Math.min(1,v)),bump=(d,w)=>cl(1-Math.abs(d)/w);
+const taps=(i,t,k)=>{let m=0;for(let j=0;j<4;j++){const n=Math.floor(t*2)-j;if(n>=0&&Math.floor(h1(n+3)*61)==i)m=Math.max(m,cl(1-(t-n/2)*k))}return m};
+function light(f,t,x,y,i){const hue=x*285,cx=x-.5,cy=(y-.5)*.36,d=Math.hypot(cx,cy),an=Math.atan2(cy,cx)/TAU,n=i/61;
+ switch(f){case 0:return[1,hue];case 1:return[.5-.5*Math.cos(t*2),hue];case 2:return[.55+.45*Math.sin(x*9-t*2+y*2.5),hue];case 3:return[1,hue-t*110];case 4:return[bump(fr(t*.5)*.75-d,.16),d*500+t*40];case 5:return[cl(1-fr(t*.25-n+1)*3.2),hue];case 6:{const p=fr(t*.4);return[Math.max(bump(x-p/2,.09),bump(x-1+p/2,.09)),hue]}case 7:{const s=Math.floor(t*.6);return[bump(Math.hypot(x-h1(s+1),(y-h1(s+9))*.36)-fr(t*.6),.12),hue]}
+ case 8:return[taps(i,t,1.8),hue];case 9:return[taps(i,t,.55),hue];case 10:return[cl(1-Math.hypot(x-.5-.42*Math.sin(t*1.3),(y-.5-.5*Math.sin(t*1.9))*.36)*4),hue+t*30];case 11:return[bump(fr(an*4-t*.6)-.5,.42),hue];case 12:return[bump(fr(an*2-d*3-t*.7)-.5,.45),an*360+t*60];case 13:return[bump(x-(.5+.5*Math.sin(t*1.6)),.13),hue];case 14:return[bump(n-fr(t*.25)*1.1,.1),hue];case 15:return[Math.max(0,Math.sin(t*(1+h1(i+1))+h1(i+40)*TAU))**4,hue];case 16:return[Math.max(bump(x-(.5+.5*Math.sin(t)),.07),bump(y-(.5+.5*Math.cos(t*1.3)),.2)),hue];case 17:return[1,y*150-t*110];default:return[1,n*900-t*140]}}
+let raf;function lights(){cancelAnimationFrame(raf);const ks=$$('#kb .k'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,step=ms=>{if(S.page!='Luci'||!ks[0]?.isConnected)return;const p=P(),t=ms/1000*[.55,1,1.9][p.s]+3;ks.forEach((e,i)=>{const[l,h]=light(p.fx,t,POS[i].x,POS[i].y,i);e.style.setProperty('--l',(p.lit?l*p.b/5:0).toFixed(3));e.style.setProperty('--hue',((h%360+360)%360).toFixed(0))});if(!still)raf=requestAnimationFrame(step)};step(performance.now())}
+
+const stop=()=>{S.cap=S.pick=S.err=null};
+function assign(id,ty,v){commit();if(ty=='key'&&S.mods.length){ty='combo';v=[...S.mods,v].join(' + ')}P().map[id]=[ty,v];S.sel=id;S.cat=S.q?null:S.cat||catalog().cat;toast(side(id)+' ora fa: '+v)}
+function addProfile(base){commit();const names=D.profiles.map(p=>p.name);let n=D.profiles.length+1,name=base?base.name.slice(0,16)+' copia':'Profilo '+n;while(names.includes(name))name=(base?base.name.slice(0,14)+' copia ':'Profilo ')+(++n);const used=shorts().map(s=>s.o[s.k]),free=[1,2,3,4,5,6,7,8,9].map(i=>'Ctrl + Alt + '+i).find(k=>!used.includes(k))||'';const p=base?clone(base):prof('',{},0,4,1,false,'');p.name=name;p.key=free;D.profiles.push(p);D.p=D.profiles.length-1;stop();S.menu=false;S.page='Profili';draw(`[data-pn="${D.p}"]`);$(`[data-pn="${D.p}"]`).scrollIntoView({block:'nearest'})}
+function pickKey(id){const s=P().snap;if(S.pick==id||s.pairs.some(q=>q.a==id||q.b==id)){S.err={id:'pair',t:label(id)+' è già in una coppia. Scegline un altro.'};return}S.err=null;if(S.pick==='')S.pick=id;else{commit();s.pairs.push({a:S.pick,b:id,on:true});S.pick=null}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(S.menu&&!e.target.closest('.menu')){S.menu=false;draw()}return}if(b.disabled)return;const d=b.dataset,s=P().snap,wasMenu=S.menu;S.menu=false;
+ if(d.n){stop();S.page=d.n}else if(d.p!=null){stop();D.p=+d.p;S.cat=null}else if(d.k){if(S.page=='Snap Key')pickKey(d.k);else{stop();S.sel=d.k;S.cat=null}}
+ else if(d.cat){S.cat=d.cat;S.q=''}else if(d.mod)S.mods=MODK.filter(m=>S.mods.includes(m)!=(m==d.mod));else if(d.v!=null)assign(S.sel,d.ty,d.v);
+ else if(d.m!=null){stop();S.mac=+d.m}else if(d.fx!=null){commit();P().fx=+d.fx;P().lit=true}else if(d.th){O.theme=d.th;post('opt',O)}
+ else if(d.short){stop();S.cap=d.short;b.blur()}else if(d.clear){commit();const x=shorts().find(q=>q.id==d.clear);x.o[x.k]='';S.err=null}
+ else if(d.dup)return addProfile(D.profiles[d.dup]);else if(d.del){commit();const n=D.profiles[d.del].name;D.profiles.splice(d.del,1);if(D.p>=+d.del)D.p=Math.max(0,D.p-1);toast(n+' eliminato. Puoi annullare in alto.')}
+ else if(d.delpair){commit();s.pairs.splice(d.delpair,1)}else if(b.id.startsWith('pr-')){commit();const q=s.pairs[b.id.slice(3)];q.on=!q.on}
+ else if(d.mv){const i=+b.closest('.st').dataset.s;move(i,i+ +d.mv)}else if(d.rm!=null){commit();M().steps.splice(b.closest('.st').dataset.s,1)}
+ else switch(b.id){
+ case'menu':S.menu=!wasMenu;break;case'undo':travel(past,future);break;case'redo':travel(future,past);break;case'sus':post('sus',!ST.sus);return;case'github':case'confirm':case'forget':case'export':case'import':post(b.id);break;
+ case't-map':commit();P().on.map=!P().on.map;break;case't-macro':commit();P().on.macro=!P().on.macro;break;case't-snap':commit();s.on=!s.on;break;
+ case'auto':post('auto',!ST.auto);return;case'tray':O.tray=!O.tray;post('opt',O);break;case'newp':return addProfile();
+ case'capk':S.cap=S.cap=='key'?null:'key';draw();document.activeElement?.blur();return;
+ case'off':commit();P().map[S.sel]=['off','Disattivato'];break;case'reset':commit();delete P().map[S.sel];break;
+ case'addpair':S.pick='';S.err=null;break;case'nopick':S.pick=S.err=null;break;
+ case'newm':{commit();stop();let n=D.macros.length+1;while(D.macros.some(m=>m.name=='Macro '+n))n++;D.macros.push({name:'Macro '+n,rep:1,key:'',steps:[]});S.mac=D.macros.length-1;return draw('#mname')}
+ case'dupm':{commit();const m=clone(M());let n=m.name.slice(0,16)+' copia',i=2;const o=n;while(D.macros.some(x=>x.name==n))n=o+' '+i++;m.name=n;m.key='';D.macros.push(m);S.mac=D.macros.length-1;break}
+ case'delm':{commit();stop();const n=M().name;D.profiles.forEach(p=>{for(const k in p.map)if(p.map[k][0]=='macro'&&p.map[k][1]==n)delete p.map[k]});D.macros.splice(S.mac,1);S.mac=Math.max(0,S.mac-1);toast(n+' eliminata. Puoi annullare in alto.');break}
+ case'rec':S.err=null;if(S.cap=='rec')S.cap=null;else{commit();S.cap='rec';last=0}draw();document.activeElement?.blur();return;
+ case'addk':S.cap=S.cap=='step'?null:'step';draw();document.activeElement?.blur();return;case'addw':commit();M().steps.push(['w',S.ms]);tail();return;
+ case'clr':commit();M().steps=[];break;case'same':commit();M().steps.forEach(x=>{if(x[0]=='w')x[1]=S.ms});break;case'play':return play();
+ case'fab':return $('#dlg').showModal();case'no':return $('#dlg').close();case'yes':$('#dlg').close();post('factory');return;default:if(!wasMenu)return}draw()});
+const move=(i,j)=>{const a=M().steps;if(j<0||j>=a.length||i==j)return;commit();a.splice(j,0,a.splice(i,1)[0])},tail=()=>{draw();const e=$('#steps');if(e)e.scrollTop=e.scrollHeight};
+let run=0;async function play(){const m=M(),me=++run,b=$('#play');b.disabled=true;for(let r=0;r<Math.min(m.rep,3);r++)for(let i=0;i<m.steps.length;i++){const l=$$('.st')[i];if(!l||M()!=m||me!=run)return;l.classList.add('on');l.scrollIntoView({block:'nearest'});await new Promise(o=>setTimeout(o,m.steps[i][0]=='w'?Math.min(m.steps[i][1],1500)+60:130));l.classList.remove('on')}if(b.isConnected)b.disabled=false}
+/* trascinamento: dal catalogo alla tastiera, e tra i passaggi della macro */
+let drag;document.addEventListener('dragstart',e=>{const t=e.target.closest?.('.tk'),g=e.target.closest?.('.grip');if(t)drag={ty:t.dataset.ty,v:t.dataset.v};else if(g){drag={i:+g.parentNode.dataset.s};e.dataTransfer.setDragImage(g.parentNode,10,20)}else return;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','x')});
+const over=e=>drag?.v!=null?e.target.closest?.('button.k:not(:disabled)'):drag?.i!=null?e.target.closest?.('.st'):null,clean=()=>$$('.drop,.over').forEach(x=>x.classList.remove('drop','over'));
+document.addEventListener('dragover',e=>{const t=over(e);clean();if(t){e.preventDefault();t.classList.add(drag.v!=null?'drop':'over')}});
+document.addEventListener('drop',e=>{const t=over(e);if(!t)return;e.preventDefault();if(drag.v!=null)assign(t.dataset.k,drag.ty,drag.v);else move(drag.i,+t.dataset.s);drag=null;draw()});document.addEventListener('dragend',()=>{drag=null;clean()});
+
+const held=new Map();let last=0;
+const winner=(a,b,mode)=>{const x=held.get(a),y=held.get(b);if(x==null)return y==null?null:b;if(y==null)return a;return mode=='none'?null:(x<y)==(mode=='last')?b:a};
+function showSnap(){const s=P().snap;$$('.pair').forEach(r=>{const q=s.pairs[r.dataset.pair],a=label(q.a),b=label(q.b),live=s.on&&q.on&&!ST.sus,w=live?winner(a,b,s.mode):null,any=held.has(a)||held.has(b);$$('.kc',r).forEach(c=>{const k=c.dataset.kk;c.classList.toggle('dn',held.has(k));c.classList.toggle('x',live?w==k:held.has(k))});$('.out',r).textContent=!any?'Tienili premuti per provare':!live?'Spento: passano così come li premi':w?'Al gioco arriva '+w:'Al gioco non arriva niente'})}
+const RES=['Alt + F4','Alt + Tab','Win + L','Ctrl + C','Ctrl + V','Ctrl + X','Ctrl + Z','Ctrl + Alt + Canc'];
+const KNOWN=new Set([...Object.values(CATS).filter(c=>c[0]=='key').flatMap(c=>c[1])]);
+function onKey(e){const down=e.type=='keydown',n=nameOf(e),typing=e.target.matches?.('input:not([type=checkbox]):not([type=radio]):not([type=range]),select');
+ if(S.cap&&!typing&&!KNOWN.has(n)){e.preventDefault();if(down&&!e.repeat)toast('Questo tasto non si può usare');return}
+ if(S.cap=='key'){if(down){e.preventDefault();S.cap=null;assign(S.sel,'key',n);draw()}return}
+ if(S.cap=='step'){if(down){e.preventDefault();S.cap=null;commit();M().steps.push(['d',n],['w',S.ms],['u',n]);tail()}return}
+ if(S.cap=='rec'&&!typing){e.preventDefault();if(e.repeat)return;const t=performance.now(),s=M().steps;if(!down&&!s.some(x=>x[0]=='d'&&x[1]==n))return;if(last&&S.delay!='no')s.push(['w',S.delay=='fix'?S.ms:Math.round(t-last)]);last=t;s.push([down?'d':'u',n]);tail();return}
+ if(S.cap&&S.cap!='rec'){e.preventDefault();if(!down||MODK.includes(n))return;const id=S.cap,c=combo(e);S.cap=null;if(c=='Esc'){S.err=null;return draw(`[data-short="${id}"]`)}const all=shorts(),me=all.find(s=>s.id==id),dup=all.find(s=>s.id!=id&&s.o[s.k]==c);
+  if(!c.includes(' + ')&&!/^F\d+$/.test(n))S.err={id,t:'Aggiungi Ctrl, Alt o Win, altrimenti partirebbe mentre scrivi.'};else if(/^Shift \+ .$/.test(c))S.err={id,t:'Shift da solo serve per le maiuscole: aggiungi Ctrl o Alt.'};else if(RES.includes(c))S.err={id,t:c+' la usa già Windows. Scegline un’altra.'};else if(dup)S.err={id,t:c+' è già di “'+dup.n+'”. Scegline un’altra.'};else{commit();me.o[me.k]=c;S.err=null}return draw(`[data-short="${id}"]`)}
+ if(down&&n=='Esc'&&S.menu){S.menu=false;return draw('#menu')}
+ if(down&&!typing&&e.ctrlKey&&!e.altKey&&(n=='Z'||n=='Y')){e.preventDefault();n=='Z'?travel(past,future):travel(future,past);return draw()}
+ if(S.page=='Snap Key'&&!typing&&!e.ctrlKey&&!e.altKey&&P().snap.pairs.some(q=>label(q.a)==n||label(q.b)==n)){if(down){if(!held.has(n))held.set(n,performance.now())}else held.delete(n);showSnap()}}
+addEventListener('keydown',onKey);addEventListener('keyup',onKey);addEventListener('blur',()=>{held.clear();if(S.page=='Snap Key')showSnap();pause()});addEventListener('focus',pause);
+let slide=null;document.addEventListener('input',e=>{const t=e.target,i=t.id;if(i=='b'||i=='s'){if(slide!=i){commit();slide=i}P()[i]=+t.value;P().lit=true;sync();t.style.setProperty('--v',t.value/t.max*100+'%');t.previousElementSibling.textContent=i=='b'?t.value+' su 5':SP[t.value]}else if(i=='q'){S.q=t.value;$('#cat').innerHTML=catalog().html}});
+document.addEventListener('change',e=>{const t=e.target,num=()=>Math.round(Math.max(+t.min,Math.min(+t.max,+t.value||0)));
+ if(t.name=='mode'){commit();P().snap.mode=t.value}else if(t.name=='delay')S.delay=t.value;else if(t.id=='dms'){S.ms=num();S.delay='fix'}
+ else if(t.id=='b'||t.id=='s')slide=null;else if(t.id=='rep'){commit();M().rep=num()}else if(t.closest('.st')){commit();M().steps[t.closest('.st').dataset.s][1]=num()}
+ else if(t.dataset.pn){const n=t.value.trim();if(n&&n!=D.profiles[t.dataset.pn].name){commit();D.profiles[t.dataset.pn].name=n}}
+ else if(t.id=='mname'){const m=M(),o=m.name,n=t.value.trim();if(n==o)return;if(!n||D.macros.some(x=>x!=m&&x.name==n))toast(n?'C’è già una macro con questo nome':'Il nome non può essere vuoto');else{commit();m.name=n;D.profiles.forEach(p=>Object.values(p.map).forEach(v=>{if(v[0]=='macro'&&v[1]==o)v[1]=n}))}}else return;
+ setTimeout(draw)});
+chrome.webview.addEventListener('message',({data:{t,v}})=>{
+ if(t=='toast')return toast(v);
+ if(t=='init'){D=v.d;O=v.o;ST=v.s;sentD=JSON.stringify(D)}else if(t=='state')ST=v;else if(t=='data'){D=v;sentD=JSON.stringify(D);S.mac=Math.max(0,Math.min(S.mac,D.macros.length-1))}
+ const a=document.activeElement;if(t=='state'&&a?.matches?.('input[type=text],input[type=number],input[type=search],input[type=range]')){const x=a.value;draw();if(document.activeElement?.id==a.id&&a.id)document.activeElement.value=x}else draw()});
+matchMedia('(prefers-color-scheme:light)').addEventListener('change',()=>D&&draw());
+post('ready');
+</script>
+</body></html>
