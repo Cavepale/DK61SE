@@ -8,16 +8,16 @@
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>DK61SE</RootNamespace>
     <AssemblyName>DK61SE</AssemblyName>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <Product>DK61SE</Product>
-    <AssemblyTitle>DK61SE - Configurazione tastiera</AssemblyTitle>
-    <Description>Configurazione della tastiera DK61SE: tasti, Snap Key, macro, luci e profili.</Description>
-    <NeutralLanguage>it</NeutralLanguage>
+    <AssemblyTitle>DK61SE - Keyboard setup</AssemblyTitle>
+    <Description>Setup app for the DK61SE keyboard: keys, Snap Key, macros, lighting and profiles.</Description>
+    <NeutralLanguage>en</NeutralLanguage>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <DebugType>none</DebugType>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <SatelliteResourceLanguages>it</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.*" />

@@ -5,7 +5,9 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using System.Threading;
+using System.Web.Script.Serialization;
 using Microsoft.Win32;
 
 namespace DK61SE
@@ -42,9 +44,36 @@ namespace DK61SE
             }
         }
 
+        /// <summary>File delle versioni precedenti che non servono più.</summary>
+        static void Obsolete() { if (Directory.Exists(Folder)) File.Delete(Path.Combine(Folder, "LEGGIMI.txt")); }
+
+        static string SettingsFile => Path.Combine(UserData, "impostazioni.json");
+        /// <summary>La lingua già scelta nel programma; italiano se c'è una versione senza lingue; altrimenti inglese.</summary>
+        public static string Language
+        {
+            get
+            {
+                try { if (File.Exists(SettingsFile)) { var m = Regex.Match(File.ReadAllText(SettingsFile), "\"lang\":\"(en|zh|it)\""); return m.Success ? m.Groups[1].Value : "it"; } } catch (IOException) { /* si usa il valore predefinito */ }
+                return L.Default;
+            }
+        }
+        /// <summary>Passa al programma la lingua scelta nel setup, lasciando intatto tutto il resto delle impostazioni.</summary>
+        static void SaveLanguage()
+        {
+            if (File.Exists(SettingsFile) && Language == L.Current) return;
+            var json = new JavaScriptSerializer { MaxJsonLength = 16 * 1024 * 1024, RecursionLimit = 100 };
+            Dictionary<string, object> all = null;
+            if (File.Exists(SettingsFile)) try { all = json.Deserialize<Dictionary<string, object>>(File.ReadAllText(SettingsFile)); } catch (ArgumentException) { return; }
+            all = all ?? new Dictionary<string, object> { ["version"] = 1 };
+            var opt = all.TryGetValue("opt", out var o) ? o as Dictionary<string, object> : null; if (opt == null) all["opt"] = opt = new Dictionary<string, object>();
+            opt["lang"] = L.Current;
+            Directory.CreateDirectory(UserData); var tmp = SettingsFile + ".tmp"; File.WriteAllText(tmp, json.Serialize(all));
+            if (File.Exists(SettingsFile)) File.Replace(tmp, SettingsFile, SettingsFile + ".bak"); else File.Move(tmp, SettingsFile);
+        }
+
         public static void Install(bool desktop, bool autostart)
         {
-            CloseProgram();
+            CloseProgram(); SaveLanguage();
             Directory.CreateDirectory(Folder);
             // Prima si scrive tutto accanto, poi si sostituisce: se il disco è pieno la versione vecchia resta intera.
             foreach (var f in Files)
@@ -58,6 +87,7 @@ namespace DK61SE
             var self = Assembly.GetExecutingAssembly().Location; var un = Path.Combine(Folder, Uninstaller);
             if (!string.Equals(self, un, StringComparison.OrdinalIgnoreCase)) File.Copy(self, un, true);
 
+            Obsolete();
             Link(StartLink);
             if (desktop) Link(DesktopLink); else File.Delete(DesktopLink);
             using (var k = Registry.CurrentUser.CreateSubKey(RunKey)) if (autostart) k.SetValue("DK61SE", AutoCommand); else k.DeleteValue("DK61SE", false);
@@ -75,6 +105,7 @@ namespace DK61SE
             CloseProgram();
             File.Delete(StartLink); File.Delete(DesktopLink);
             using (var k = Registry.CurrentUser.CreateSubKey(RunKey)) k.DeleteValue("DK61SE", false);
+            Obsolete();
             // Solo i file installati: se qualcuno ha messo altro nella cartella, resta dov'è.
             if (Directory.Exists(Folder)) foreach (var f in Files) File.Delete(Path.Combine(Folder, f));
             var un = Path.Combine(Folder, Uninstaller);
@@ -110,13 +141,13 @@ namespace DK61SE
                 if (i % 10 == 0 && EventWaitHandle.TryOpenExisting(Info.QuitSignal, out var h)) using (h) h.Set();
                 Thread.Sleep(200);
             }
-            if (Running()) throw new IOException("DK61SE è ancora aperto. Chiudilo dall'icona vicino all'orologio (tasto destro, Esci) e riprova.");
+            if (Running()) throw new IOException(L.T("DK61SE è ancora aperto. Chiudilo dall'icona vicino all'orologio (tasto destro, Esci) e riprova."));
         }
 
         static void Link(string path)
         {
             dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
-            try { dynamic l = shell.CreateShortcut(path); l.TargetPath = Exe; l.WorkingDirectory = Folder; l.Description = "Configura la tastiera DK61SE"; l.Save(); Marshal.FinalReleaseComObject(l); }
+            try { dynamic l = shell.CreateShortcut(path); l.TargetPath = Exe; l.WorkingDirectory = Folder; l.Description = L.T("Configura la tastiera DK61SE"); l.Save(); Marshal.FinalReleaseComObject(l); }
             finally { Marshal.FinalReleaseComObject(shell); }
         }
     }

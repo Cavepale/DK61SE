@@ -32,7 +32,7 @@ namespace DK61SE
     /// <summary>Tastiera finta per provare il programma senza DK61SE: non esiste alcun collegamento USB.</summary>
     sealed class SimulatedUsb : IUsb
     {
-        public List<DeviceInfo> Find() => new List<DeviceInfo> { new DeviceInfo { Path = "simulata", Name = "DK61SE simulata", Pid = 1, Feature = 8, Output = 8 } };
+        public List<DeviceInfo> Find() => new List<DeviceInfo> { new DeviceInfo { Path = "simulata", Name = "DK61SE", Pid = 1, Feature = 8, Output = 8 } };
         public bool SetFeature(string p, byte[] d) => true;
         public byte[] Ask(string p, byte[] d) => new byte[] { 7, 1, 0, 0, 0, 0, 0, 0 };
         public bool Write(string p, byte[] d) => true;
@@ -128,7 +128,7 @@ namespace DK61SE
             PushState();
         }
 
-        void SendLights() { var p = Settings.data.profiles[Settings.data.p]; if (p.lit) board.Lights(p.fx, p.b, p.s, ok => { if (!ok) Post(() => form?.Toast("La tastiera non ha accettato il comando delle luci")); }); }
+        void SendLights() { var p = Settings.data.profiles[Settings.data.p]; if (p.lit) board.Lights(p.fx, p.b, p.s, ok => { if (!ok) Post(() => form?.Toast(L.T("La tastiera non ha accettato il comando delle luci"))); }); }
 
         // ---- comandi
 
@@ -170,23 +170,23 @@ namespace DK61SE
         }
         public void Confirm() { if (board.State != "found") return; Settings.opt.pid = board.Pid; save.Start(); RefreshDevice(); }
         public void Forget() { if (Sim) return; Settings.opt.pid = 0; save.Start(); RefreshDevice(); }
-        public void Factory() { Task.Run(() => board.FactoryLights()).ContinueWith(t => Post(() => form?.Toast(t.Status == TaskStatus.RanToCompletion && t.Result ? "Luci di fabbrica ripristinate" : "La tastiera non ha accettato il ripristino"))); }
+        public void Factory() { Task.Run(() => board.FactoryLights()).ContinueWith(t => Post(() => form?.Toast(t.Status == TaskStatus.RanToCompletion && t.Result ? L.T("Luci di fabbrica ripristinate") : L.T("La tastiera non ha accettato il ripristino")))); }
 
         public void Export()
         {
-            using (var f = new SaveFileDialog { Filter = "Profili DK61SE|*.dk61se", FileName = "Profili DK61SE", AddExtension = true })
-                if (f.ShowDialog(form) == DialogResult.OK) try { File.WriteAllText(f.FileName, Store.ToJson(Settings.data), new UTF8Encoding(false)); form?.Toast("Profili e macro salvati"); } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { form?.Toast("Non riesco a scrivere in quella cartella"); }
+            using (var f = new SaveFileDialog { Filter = L.T("Profili DK61SE") + "|*.dk61se", FileName = L.T("Profili DK61SE"), AddExtension = true })
+                if (f.ShowDialog(form) == DialogResult.OK) try { File.WriteAllText(f.FileName, Store.ToJson(Settings.data), new UTF8Encoding(false)); form?.Toast(L.T("Profili e macro salvati")); } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { form?.Toast(L.T("Non riesco a scrivere in quella cartella")); }
         }
         public void Import()
         {
-            using (var f = new OpenFileDialog { Filter = "Profili DK61SE|*.dk61se" })
+            using (var f = new OpenFileDialog { Filter = L.T("Profili DK61SE") + "|*.dk61se" })
             {
                 if (f.ShowDialog(form) != DialogResult.OK) return;
                 Data d = null;
                 try { if (new FileInfo(f.FileName).Length < 16 * 1024 * 1024) d = Store.Parse<Data>(File.ReadAllText(f.FileName, Encoding.UTF8)); } catch (Exception) { /* non è un file valido: avviso sotto */ }
-                if (d?.profiles == null || d.profiles.Count == 0) { form?.Toast("Questo file non contiene profili DK61SE"); return; }
-                if (MessageBox.Show(form, "I profili e le macro attuali verranno sostituiti con quelli del file. Continuare?", "Importa", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK) return;
-                Settings.data = Store.Clean(d); Apply(); PushData(); form?.Toast("Profili e macro caricati");
+                if (d?.profiles == null || d.profiles.Count == 0) { form?.Toast(L.T("Questo file non contiene profili DK61SE")); return; }
+                if (MessageBox.Show(form, L.T("I profili e le macro attuali verranno sostituiti con quelli del file. Continuare?"), L.T("Importa"), MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK) return;
+                Settings.data = Store.Clean(d); Apply(); PushData(); form?.Toast(L.T("Profili e macro caricati"));
             }
         }
 
@@ -209,16 +209,16 @@ namespace DK61SE
         void BuildMenu()
         {
             var m = tray.ContextMenuStrip.Items; m.Clear();
-            m.Add("Apri DK61SE", null, (s, e) => Show()); m.Add(new ToolStripSeparator());
+            m.Add(L.T("Apri DK61SE"), null, (s, e) => Show()); m.Add(new ToolStripSeparator());
             var d = Settings.data;
             for (int i = 0; i < d.profiles.Count && i < 30; i++) { int n = i; m.Add(new ToolStripMenuItem(d.profiles[i].name.Replace("&", "&&"), null, (s, e) => UseProfile(n)) { Checked = i == d.p }); }
-            m.Add(new ToolStripSeparator()); m.Add(new ToolStripMenuItem("Sospendi tutto", null, (s, e) => Suspend(!engine.Suspended)) { Checked = engine.Suspended });
-            m.Add("Esci", null, (s, e) => ExitThread());
+            m.Add(new ToolStripSeparator()); m.Add(new ToolStripMenuItem(L.T("Sospendi tutto"), null, (s, e) => Suspend(!engine.Suspended)) { Checked = engine.Suspended });
+            m.Add(L.T("Esci"), null, (s, e) => ExitThread());
         }
 
         void OnSession(object s, SessionSwitchEventArgs e) => Post(() => { macros.Stop(); Sender.Send(engine.ReleaseAll()); });
         void OnPreference(object s, UserPreferenceChangedEventArgs e) => Post(() => form?.Theme());
-        void SaveNow() { if (Sim) return; try { Store.Save(Settings); } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { form?.Toast("Non riesco a salvare le impostazioni"); } }
+        void SaveNow() { if (Sim) return; try { Store.Save(Settings); } catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { form?.Toast(L.T("Non riesco a salvare le impostazioni")); } }
 
         protected override void ExitThreadCore()
         {

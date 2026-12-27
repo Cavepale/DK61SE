@@ -32,6 +32,8 @@ namespace DK61SE
     public class Options
     {
         public string theme = "dark";
+        /// <summary>en, zh o it. Vuota nelle impostazioni nate prima della 1.2, che erano solo in italiano.</summary>
+        public string lang;
         public bool tray = true;
         /// <summary>PID USB confermato dall'utente; 0 = nessuna conferma, quindi non si invia nulla.</summary>
         public int pid;
@@ -49,7 +51,7 @@ namespace DK61SE
         {
             var d = new Data { keys = { ["sus"] = "Ctrl + Alt + 0", ["snap"] = "Ctrl + Alt + S", ["next"] = "Ctrl + Alt + P" } };
             for (int i = 1; i <= 4; i++)
-                d.profiles.Add(new Profile { name = "Profilo " + i, key = "Ctrl + Alt + " + i, snap = { pairs = { new Pair { a = "2-1", b = "2-3" }, new Pair { a = "1-2", b = "2-2" } } } });
+                d.profiles.Add(new Profile { name = L.T("Profilo") + " " + i, key = "Ctrl + Alt + " + i, snap = { pairs = { new Pair { a = "2-1", b = "2-3" }, new Pair { a = "1-2", b = "2-2" } } } });
             return d;
         }
 
@@ -72,7 +74,7 @@ namespace DK61SE
                 m.key = Text(m.key, 60); m.rep = Range(m.rep, 1, 999);
                 m.steps = (m.steps ?? new List<object[]>()).Select(CleanStep).Where(s => s != null).Take(5000).ToList();
             }
-            Unique(d.macros, m => m.name, (m, n) => m.name = n, "Macro");
+            Unique(d.macros, m => m.name, (m, n) => m.name = n, L.T("Macro"));
             var names = new HashSet<string>(d.macros.Select(m => m.name));
 
             d.profiles = (d.profiles ?? new List<Profile>()).Where(p => p != null).Take(1000).ToList();
@@ -87,7 +89,7 @@ namespace DK61SE
                 p.snap.pairs = (p.snap.pairs ?? new List<Pair>()).Where(q => q?.a != null && q.b != null && q.a != q.b && Keys.Position.ContainsKey(q.a) && Keys.Position.ContainsKey(q.b)
                     && !used.Contains(q.a) && !used.Contains(q.b) && used.Add(q.a) && used.Add(q.b)).ToList();
             }
-            Unique(d.profiles, p => p.name, (p, n) => p.name = n, "Profilo");
+            Unique(d.profiles, p => p.name, (p, n) => p.name = n, L.T("Profilo"));
             d.p = Range(d.p, 0, d.profiles.Count - 1);
             return d;
         }
@@ -127,13 +129,14 @@ namespace DK61SE
         public static Settings Load()
         {
             foreach (var f in new[] { FilePath, FilePath + ".bak" })
-                try { if (File.Exists(f)) { var s = Parse<Settings>(File.ReadAllText(f, Encoding.UTF8)); if (s?.data != null) return Fix(s); } } catch (Exception) { /* file rovinato: si prova la copia precedente */ }
+                try { if (File.Exists(f)) { var s = Parse<Settings>(File.ReadAllText(f, Encoding.UTF8)); if (s?.data != null || s?.opt != null) { s.opt = s.opt ?? new Options(); if (s.opt.lang == null) s.opt.lang = "it"; return Fix(s); } } } catch (Exception) { /* file rovinato: si prova la copia precedente */ }
             return Fix(new Settings());
         }
 
         public static Settings Fix(Settings s)
         {
-            s.data = Clean(s.data); s.opt = s.opt ?? new Options();
+            s.opt = s.opt ?? new Options(); if (!L.Known(s.opt.lang)) s.opt.lang = L.Default;
+            L.Current = s.opt.lang; s.data = Clean(s.data);
             if (s.opt.theme != "light" && s.opt.theme != "sys") s.opt.theme = "dark";
             return s;
         }

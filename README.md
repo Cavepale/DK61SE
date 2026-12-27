@@ -1,104 +1,111 @@
 # DK61SE
 
-Programma per Windows che sostituisce il software originale della tastiera DIERYA DK61SE. È in italiano e gestisce tasti, Snap Key, macro, luci e profili.
+**English** | [简体中文](README.zh.md) | [Italiano](README.it.md)
 
-**[Scarica l'ultima versione](https://github.com/Cavepale/DK61SE/releases/latest)**
+A Windows app that replaces the original software for the DIERYA DK61SE keyboard. It handles keys, Snap Key, macros, lighting and profiles, in English, Chinese and Italian.
 
-![Sezione Tasti](immagini/tasti.png)
+**[Download the latest version](https://github.com/Cavepale/DK61SE/releases/latest)**
 
-## Cosa fa
+![Keys section](immagini/en-tasti.png)
 
-- **Tasti**: clicchi un tasto e scegli cosa deve fare. Può diventare un altro tasto, una combinazione come Ctrl + C, un comando multimediale, una macro, oppure non fare niente. Puoi anche trascinare i tasti dal catalogo alla tastiera.
-- **Snap Key**: se tieni premuto A e tocchi D, il programma lascia A al posto tuo. Le coppie le scegli tu, e decidi anche chi vince quando i due tasti sono premuti insieme.
-- **Macro**: le registri digitando, poi modifichi i passaggi uno per uno. Si possono ripetere fino a 999 volte e fermare ripremendo lo stesso tasto.
-- **Luci**: i 19 effetti della tastiera, con luminosità e velocità. I colori li decide la tastiera, come nel programma originale.
-- **Profili**: quanti ne vuoi, ognuno con i suoi tasti, le sue coppie e le sue luci. Le macro invece sono in comune.
+## What it does
 
-Ci sono anche il tema chiaro e quello scuro, l'avvio con Windows, annulla e ripeti, e l'esportazione dei profili in un file.
+- **Keys**: click a key and choose what it should do. It can become another key, a combo such as Ctrl + C, a media command, a macro, or do nothing at all. You can also drag keys from the catalog onto the keyboard.
+- **Snap Key**: hold A and tap D, and the app releases A for you. You choose the pairs, and which key wins when both are held.
+- **Macros**: record them by typing, then edit each step. They can repeat up to 999 times, and pressing the same key again stops them.
+- **Lighting**: the keyboard's 19 effects, with brightness and speed. The keyboard picks the colors, as with the original software.
+- **Profiles**: as many as you like, each with its own keys, pairs and lighting. Macros are shared between them.
 
-| Snap Key | Macro |
+There is also a light and a dark theme, start with Windows, undo and redo, and export of your profiles to a file.
+
+| Snap Key | Macros |
 | --- | --- |
-| ![Snap Key](immagini/snap-key.png) | ![Macro](immagini/macro.png) |
+| ![Snap Key](immagini/en-snap-key.png) | ![Macros](immagini/en-macro.png) |
 
-![Luci](immagini/luci.png)
+![Lighting](immagini/en-luci.png)
 
-## Installazione
+## Install
 
-Serve Windows 10 o 11 a 64 bit.
+You need 64-bit Windows 10 or 11.
 
-1. Chiudi o disinstalla il vecchio programma della tastiera, perché due insieme si disturbano.
-2. Scarica `DK61SE-setup` dalla [pagina delle versioni](https://github.com/Cavepale/DK61SE/releases/latest) e aprilo. Non chiede i permessi di amministratore.
-3. Collega la tastiera con il cavo USB. Quando compare "Ho trovato...", premi "Sì, è la mia".
+1. Close or uninstall the old keyboard software, because the two interfere with each other.
+2. Download `DK61SE-setup` from the [releases page](https://github.com/Cavepale/DK61SE/releases/latest) and open it. It doesn't ask for administrator rights.
+3. Connect the keyboard with the USB cable. When "Found..." appears, press "Yes, it's mine".
 
-Windows può avvisare che l'autore è sconosciuto: il setup non ha una firma digitale, che è a pagamento. Se preferisci, puoi compilarlo da solo dai sorgenti.
+The app starts in English. You can pick another language at the top right of the setup, or later in Settings.
 
-Se manca WebView2 (il componente Microsoft che mostra la finestra, di solito già presente), il setup ti dà il link per scaricarlo.
+Windows may warn that the publisher is unknown: the setup has no digital signature, which costs money. If you prefer, you can build it yourself from source.
 
-## Scorciatoie
+If WebView2 is missing (the Microsoft component that shows the window, usually already there), the setup gives you the download link.
 
-| Tasti | Cosa fanno |
+## Shortcuts
+
+| Keys | What they do |
 | --- | --- |
-| Ctrl + Alt + 1, 2, 3, 4 | Passano ai primi quattro profili |
-| Ctrl + Alt + P | Passa al profilo dopo |
-| Ctrl + Alt + S | Accende o spegne Snap Key |
-| Ctrl + Alt + 0 | Sospende o riattiva tutto |
+| Ctrl + Alt + 1, 2, 3, 4 | Switch to one of the first four profiles |
+| Ctrl + Alt + P | Switch to the next profile |
+| Ctrl + Alt + S | Turn Snap Key on or off |
+| Ctrl + Alt + 0 | Pause or resume everything |
 
-Si cambiano tutte in Impostazioni. Anche ogni macro può avere la sua.
+All of them can be changed in Settings. Each macro can have its own shortcut too.
 
-## Da sapere
+## Good to know
 
-- Tasti modificati, Snap Key e macro li esegue il PC, non la tastiera. Funzionano solo a programma aperto (anche ridotto vicino all'orologio) e valgono per tutte le tastiere collegate.
-- Il tasto Fn non si può modificare: Windows non lo vede.
-- I programmi aperti come amministratore non ricevono le modifiche, a meno di aprire come amministratore anche DK61SE.
+- Remapped keys, Snap Key and macros are run by the PC, not by the keyboard. They only work while the app is open (minimized near the clock is fine) and apply to every connected keyboard.
+- The Fn key can't be remapped: Windows doesn't see it.
+- Programs running as administrator don't get your changes unless DK61SE also runs as administrator.
 
-### Giochi online
+### Online games
 
-Il programma resta attivo in tutti i giochi. Alcuni però vietano macro o Snap Key: Counter-Strike 2, per esempio, ti espelle dalla partita. In altri potresti essere bannato. **Usarle è una tua scelta, a tuo rischio**: controlla prima le regole del gioco.
+The app stays active in every game. Some of them forbid macros or Snap Key: Counter-Strike 2, for example, kicks you from the match. Others might ban you. **Using them is your choice, at your own risk**, so check the game's rules first.
 
-Il programma usa le funzioni normali di Windows per leggere e inviare i tasti e non fa nulla per nascondersi agli anti-cheat.
+The app reads and sends keys with ordinary Windows functions and does nothing to hide from anti-cheat software.
 
-## Cosa invia alla tastiera
+## What it sends to the keyboard
 
-Solo tre messaggi, ricavati studiando il software originale. Tutto il resto viene bloccato prima di arrivare all'USB, e finché non confermi che la tastiera è la tua non parte niente.
+Only three messages, worked out by studying the original software. Anything else is blocked before it reaches USB, and nothing is sent until you confirm that the keyboard is yours.
 
-| Messaggio (8 byte) | Significato |
+| Message (8 bytes) | Meaning |
 | --- | --- |
-| `07 FF FF effetto luminosità velocità 00 00` | Cambia le luci |
-| `07 F1 00 00 00 00 00 00` | Chiede la versione del firmware |
-| `07 F0 AA 00 00 00 00 00` | Ripristina le luci di fabbrica |
+| `07 FF FF effect brightness speed 00 00` | Change the lighting |
+| `07 F1 00 00 00 00 00 00` | Ask for the firmware version |
+| `07 F0 AA 00 00 00 00 00` | Restore factory lighting |
 
-Il firmware non viene mai modificato e non si installano driver. I tasti che premi non vengono salvati (a parte quelli che registri tu in una macro) e il programma non manda dati a nessuno. WebView2 di Microsoft può collegarsi a Microsoft per i suoi aggiornamenti.
+The firmware is never changed and no drivers are installed. The keys you press aren't saved (except the ones you record in a macro) and the app doesn't send data to anyone. Microsoft's WebView2 may contact Microsoft for its own updates.
 
-La tastiera viene cercata tra i dispositivi USB con codice produttore `1A2C`, interfaccia 1, raccolta 7.
+The app looks for a USB device with vendor ID `1A2C`, interface 1, collection 7.
 
-## Compilare dai sorgenti
+## Build from source
 
-Serve il [.NET SDK](https://dotnet.microsoft.com/download) 10. Poi, da PowerShell nella cartella del progetto:
+You need the .NET 10 SDK. Then, from PowerShell in the project folder:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\crea-pacchetto.ps1
 ```
 
-Il setup finisce nella cartella `pacchetto`. Le prove automatiche si lanciano così:
+The setup ends up in the `pacchetto` folder. To run the automated tests:
 
 ```powershell
 dotnet run --project src/Prove -c Release
 ```
 
-Per provare il programma senza avere la tastiera, avvia `DK61SE.exe --simula`: tasti, macro e Snap Key funzionano con la tua, ma le modifiche non vengono salvate.
+To try the app without the keyboard, run `DK61SE.exe --simula`: keys, macros and Snap Key work with the keyboard you have, but your changes aren't saved.
 
-| Cartella | Contenuto |
+| Folder | Contents |
 | --- | --- |
-| `src/DK61SE` | Il programma. `Engine.cs` decide cosa succede a ogni tasto, `Protocol.cs` contiene i tre messaggi, `ui/index.html` è la finestra |
-| `src/Setup` | Installazione e disinstallazione |
-| `src/Prove` | Prove automatiche, comprese 25.000 sequenze casuali per verificare che nessun tasto resti incastrato |
+| `src/DK61SE` | The app. `Engine.cs` decides what happens to each key, `Protocol.cs` holds the three messages, `ui/index.html` is the window. Translations are in `Lang.cs` and at the top of `ui/index.html` |
+| `src/Setup` | Install and uninstall |
+| `src/Prove` | Automated tests, including 25,000 random sequences that check no key ever gets stuck |
+| `testi` | Guides included with the app |
 
-## Rimuoverlo
+Code comments are in Italian.
 
-Impostazioni di Windows, App, DK61SE, Disinstalla. Ti chiede se tenere profili e macro.
+## Remove it
 
-## Autore
+Windows Settings, Apps, DK61SE, Uninstall. It asks whether to keep your profiles and macros.
 
-Fatto da [Cavepale](https://github.com/Cavepale).
+## Author
 
-Progetto indipendente, non collegato a DIERYA né al produttore della tastiera.
+Made by [Cavepale](https://github.com/Cavepale).
+
+Independent project, not affiliated with DIERYA or the keyboard's manufacturer.

@@ -100,15 +100,30 @@ static class Prove
         Eq("Snap Key: A e D mai premuti insieme", both, 0);
     }
 
+    static void Lingue()
+    {
+        foreach (var t in L.All) { Eq("due traduzioni: " + t.Key, t.Value.Length == 2 && t.Value.All(x => x.Trim() != ""), true); Eq("stessi segnaposto: " + t.Key, t.Value.All(x => x.Contains("{0}") == t.Key.Contains("{0}")), true); }
+        var tmp = Path.Combine(Path.GetTempPath(), "dk61se-prova-" + Guid.NewGuid()); Environment.SetEnvironmentVariable("DK61SE_DATI", tmp); Directory.CreateDirectory(tmp); var f = Path.Combine(tmp, "impostazioni.json");
+        try
+        {
+            var s = Store.Load(); Eq("prima volta: inglese", s.opt.lang + " " + s.data.profiles[0].name, "en Profile 1");
+            File.WriteAllText(f, "{\"version\":1,\"opt\":{\"lang\":\"zh\"}}"); s = Store.Load(); Eq("lingua scelta nel setup", s.opt.lang + " " + s.data.profiles[0].name, "zh 配置 1");
+            File.WriteAllText(f, "{\"version\":1,\"data\":{\"p\":0,\"profiles\":[{\"name\":\"Gioco\"}]},\"opt\":{\"theme\":\"light\",\"pid\":7}}"); s = Store.Load(); Eq("chi aveva la 1.1 resta in italiano", s.opt.lang + s.opt.theme + s.opt.pid + s.data.profiles[0].name, "itlight7Gioco");
+            s.opt.lang = "xx"; Store.Fix(s); Eq("lingua sconosciuta: inglese", s.opt.lang, "en");
+        }
+        finally { Directory.Delete(tmp, true); L.Current = "it"; }
+    }
+
     static void Dati()
     {
+        L.Current = "it";
         var d = Store.Clean(Store.Parse<Data>("{\"p\":99,\"profiles\":[{\"name\":\"\",\"fx\":77,\"b\":-3,\"s\":9,\"map\":{\"9-9\":[\"key\",\"A\"],\"2-1\":[\"key\",\"Boh\"],\"2-2\":[\"macro\",\"Persa\"],\"2-3\":[\"key\",\"Canc\"],\"4-7\":[\"key\",\"A\"]},\"snap\":{\"mode\":\"x\",\"pairs\":[{\"a\":\"2-1\",\"b\":\"2-1\"},{\"a\":\"2-1\",\"b\":\"2-3\"},{\"a\":\"2-1\",\"b\":\"2-4\"}]}},null],\"macros\":[{\"name\":\"M\",\"rep\":99999,\"steps\":[[\"w\",\"abc\"],[\"w\",999999],[\"d\",\"Boh\"],[\"d\",\"A\"],[],null]},{\"name\":\"M\"}]}"));
         var q = d.profiles[0]; Eq("file rovinato: ripulito", $"{d.p} {q.name} {q.fx} {q.b} {q.s} {string.Join(",", q.map.Keys)} {q.snap.mode} {q.snap.pairs.Count} {d.macros[0].rep} {d.macros[0].steps.Count} {d.macros[1].name}", "0 Profilo 18 0 2 2-3 last 1 999 2 M 2");
         Eq("file vuoto: 4 profili nuovi", Store.Clean(null).profiles.Count, 4);
         var tmp = Path.Combine(Path.GetTempPath(), "dk61se-prova-" + Guid.NewGuid()); Environment.SetEnvironmentVariable("DK61SE_DATI", tmp);
         try
         {
-            var s = Store.Load(); s.data.profiles[0].name = "Prova è €"; s.opt.pid = 5; Store.Save(s); s.data.profiles[0].name = "Seconda"; Store.Save(s); Eq("salva e rilegge", Store.Load().data.profiles[0].name + Store.Load().opt.pid, "Seconda5");
+            var s = Store.Load(); s.opt.lang = "it"; s.data.profiles[0].name = "Prova è €"; s.opt.pid = 5; Store.Save(s); s.data.profiles[0].name = "Seconda"; Store.Save(s); Eq("salva e rilegge", Store.Load().data.profiles[0].name + Store.Load().opt.pid, "Seconda5");
             File.WriteAllText(Path.Combine(tmp, "impostazioni.json"), "{rotto"); Eq("file danneggiato: usa la copia", Store.Load().data.profiles[0].name, "Prova è €");
         }
         finally { Directory.Delete(tmp, true); }
@@ -162,7 +177,7 @@ static class Prove
     static int Main(string[] a)
     {
         if (a.Length > 0) return Invio.Run() ? 0 : 1;
-        foreach (var t in new Action[] { Tasti, Snap, Scorciatoie, Casuali, Dati, Usb, MacroProve, Velocita }) { var w = Stopwatch.StartNew(); int b = bad, o = ok; try { t(); } catch (Exception e) { bad++; Console.WriteLine("ERRORE " + e); } Console.WriteLine($"{(bad == b ? "ok " : "NO ")} {t.Method.Name}: {ok - o} controlli, {w.ElapsedMilliseconds} ms"); }
+        foreach (var t in new Action[] { Tasti, Snap, Scorciatoie, Casuali, Lingue, Dati, Usb, MacroProve, Velocita }) { var w = Stopwatch.StartNew(); int b = bad, o = ok; try { t(); } catch (Exception e) { bad++; Console.WriteLine("ERRORE " + e); } Console.WriteLine($"{(bad == b ? "ok " : "NO ")} {t.Method.Name}: {ok - o} controlli, {w.ElapsedMilliseconds} ms"); }
         Console.WriteLine($"\n{ok} superati, {bad} falliti"); return bad == 0 ? 0 : 1;
     }
 }

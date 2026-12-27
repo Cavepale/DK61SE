@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
 <title>DK61SE</title>
@@ -11,6 +11,7 @@
 --acc:#4cc2ff;--on-acc:#04202f;--tint:#1a3342;--bad:#ff8f85;--good:#5fd39a;--warn:#f1c265;--shadow:0 12px 32px #0008;
 --cap:#2a2d32;--cap-hi:#34383e;--cap-side:#17191c;--case:#0c0d0f;--case-hi:#34383f;--legend:#eceff3;--legend2:#9aa3ae;--cap-acc:#164257;--cap-acc-side:#0b2836;--cap-on:#7fd4ff;--cap-hov:#434850;--cap-hov2:#363a41;--cap-acc-hov:#1d526b;--scrim:#000a;--off:#6d7681;
 color-scheme:dark}
+html:lang(zh){--font:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif;--font-key:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
 [data-theme=light]{--bg:#e9ebee;--panel:#fafbfc;--raise:#eceff2;--hover:#e0e4e9;--well:#fff;--line:#d9dde2;--edge:#78828d;--ink:#171a1e;--soft:#535d68;--acc:#0068a8;--on-acc:#fff;--tint:#d9ebf6;--bad:#b3261e;--good:#147447;--warn:#845500;--scrim:#1a223080;--off:#8b949e;--shadow:0 12px 32px #1a22302e;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;overflow-x:clip;height:100%}
@@ -83,6 +84,7 @@ kbd{font:600 12px var(--font-key);background:var(--raise);border-radius:4px;padd
 .k sup{position:absolute;top:3px;left:5px;font-size:9.5px;line-height:1;font-weight:500;color:var(--legend2)}
 button.k:hover:not(:disabled){--hi:var(--cap-hov);--top:var(--cap-hov2)}.k:disabled{cursor:default}.k.fn{color:var(--legend2)}
 .k.x{--top:var(--cap-acc);--hi:var(--cap-acc);--side:var(--cap-acc-side);color:var(--cap-on)}button.k.x:hover:not(:disabled){--hi:var(--cap-acc-hov);--top:var(--cap-acc-hov)}.k.x em{font-size:11.5px}.k.x sup{color:var(--cap-on)}
+.k.x.cb em{white-space:normal;font-size:10.5px;line-height:1.1;margin-top:9px}
 .k.no em{text-decoration:line-through}
 .k[aria-pressed=true]>span,.k.drop>span{box-shadow:0 0 0 2px var(--cap-on)}.k:focus-visible{outline-offset:-1px;border-radius:7px}
 .k.down>span{transform:translateY(1px)}.kb.sus .k.x{--top:var(--cap);--hi:var(--cap-hi);--side:var(--cap-side);color:var(--legend2)}
@@ -125,26 +127,273 @@ dialog{border:0;border-radius:10px;background:var(--panel);color:var(--ink);widt
 </style>
 </head>
 <body>
-<div class="app"><nav class="nav" id="nav" aria-label="Sezioni"></nav><div class="col"><div class="top" id="top"></div><div id="msg" role="status" hidden></div><main id="main"></main></div></div>
-<dialog id="dlg"><h2>Ripristinare le luci di fabbrica?</h2><p class="soft" style="margin:8px 0 24px">La tastiera torna all’effetto con cui è uscita di fabbrica. Profili e macro salvati sul PC restano.</p><div class="row" style="justify-content:flex-end"><button class="btn" id="no">Annulla</button><button class="btn bad" id="yes">Ripristina luci</button></div></dialog>
+<div class="app"><nav class="nav" id="nav"></nav><div class="col"><div class="top" id="top"></div><div id="msg" role="status" hidden></div><main id="main"></main></div></div>
+<dialog id="dlg"></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),clone=o=>JSON.parse(JSON.stringify(o));
+/* Testi: italiano (chiave), inglese, cinese semplificato */
+const TR={"Sezioni":["Sections","栏目"],
+"Ripristinare le luci di fabbrica?":["Restore factory lighting?","恢复出厂灯光？"],
+"La tastiera torna all’effetto con cui è uscita di fabbrica. Profili e macro salvati sul PC restano.":["The keyboard goes back to the lighting it shipped with. Profiles and macros saved on this PC are kept.","键盘将恢复出厂时的灯效。电脑上保存的配置和宏不受影响。"],
+"Annulla":["Cancel","取消"],
+"Annulla modifica":["Undo","撤销"],
+"Annulla (Ctrl + Z)":["Undo (Ctrl + Z)","撤销 (Ctrl + Z)"],
+"Ripristina luci":["Restore lighting","恢复灯光"],
+"Tastiera":["Keyboard","键盘"],
+"Programma":["App","程序"],
+"Tasti":["Keys","按键"],
+"Snap Key":["Snap Key","Snap Key"],
+"Macro":["Macros","宏"],
+"Una macro":["Macro","宏"],
+"Luci":["Lighting","灯光"],
+"Profili":["Profiles","配置"],
+"Impostazioni":["Settings","设置"],
+"Simulazione":["Simulation","模拟"],
+"Collegata":["Connected","已连接"],
+"Da confermare":["Needs confirmation","待确认"],
+"Non trovata":["Not found","未找到"],
+"Versione {0}":["Version {0}","版本 {0}"],
+"Apri github.com/Cavepale nel browser":["Open github.com/Cavepale in your browser","在浏览器中打开 github.com/Cavepale"],
+"Nuovo profilo":["New profile","新建配置"],
+"Gestisci profili":["Manage profiles","管理配置"],
+"Tasti modificati":["Remapped keys","按键改键"],
+"Ripeti":["Redo","重做"],
+"Ripeti (Ctrl + Y)":["Redo (Ctrl + Y)","重做 (Ctrl + Y)"],
+"Riattiva":["Resume","恢复"],
+"Sospendi":["Pause","暂停"],
+"{0} sinistro":["Left {0}","左 {0}"],
+"{0} destro":["Right {0}","右 {0}"],
+"{0}, ora fa {1}":["{0}, now set to {1}","{0}，当前为 {1}"],
+"Il PC non vede il tasto Fn: non si può modificare":["The PC can’t see the Fn key, so it can’t be remapped","电脑无法识别 Fn 键，因此不能修改"],
+"Caratteri":["Characters","字符"],
+"Funzione":["Function","功能键"],
+"Navigazione":["Navigation","导航"],
+"Multimedia":["Media","多媒体"],
+"Nessun tasto con questo nome.":["No key with that name.","没有找到该按键。"],
+"Non hai ancora macro. Creane una nella sezione Macro.":["You have no macros yet. Create one in the Macros section.","还没有宏。请先在“宏”栏目中创建。"],
+"Ora fa":["Now does","当前功能"],
+"Tipo":["Type","类型"],
+"Altro tasto":["Another key","其他按键"],
+"Combinazione":["Key combo","组合键"],
+"Spento":["Off","关闭"],
+"Originale":["Default","默认"],
+"Disattiva":["Disable","禁用"],
+"Disattivato":["Disabled","已禁用"],
+"Categorie":["Categories","分类"],
+"Cerca un tasto":["Search keys","搜索按键"],
+"Insieme a":["Together with","同时按住"],
+"Tasti da tenere premuti":["Keys to hold","需按住的键"],
+"Premi ora…":["Press it now…","请按键…"],
+"Premi sulla tastiera":["Press on keyboard","在键盘上按下"],
+"Clicca per assegnare a {0}, oppure trascina su un tasto qualsiasi.":["Click to assign to {0}, or drag onto any key.","点击可分配给 {0}，也可拖到任意按键上。"],
+"Coppie di tasti":["Key pairs","按键组合"],
+"Aggiungi coppia":["Add pair","添加组合"],
+"Clicca il primo tasto":["Click the first key","点击第一个按键"],
+"Ora il tasto opposto a {0}":["Now click the key opposite {0}","再点击与 {0} 相反的按键"],
+"Tienili premuti per provare":["Hold them to try it","按住即可测试"],
+"Coppia {0} e {1}":["Pair {0} and {1}","组合 {0} 和 {1}"],
+"Elimina coppia {0} e {1}":["Delete pair {0} and {1}","删除组合 {0} 和 {1}"],
+"Elimina":["Delete","删除"],
+"Nessuna coppia. Aggiungine una con due tasti opposti, come A e D.":["No pairs. Add one with two opposite keys, such as A and D.","暂无组合。请添加两个方向相反的按键，例如 A 和 D。"],
+"Quando li premi insieme":["When both are pressed","同时按下时"],
+"Vince l’ultimo premuto":["Last key pressed wins","后按优先"],
+"Cambi direzione all’istante":["You change direction instantly","立即改变方向"],
+"Vince il primo premuto":["First key pressed wins","先按优先"],
+"Il secondo aspetta che lasci il primo":["The second waits until you release the first","松开第一个键后，第二个键才生效"],
+"Si annullano":["They cancel out","互相抵消"],
+"Con tutti e due premuti non parte niente":["With both held, nothing is sent","两个键都按住时不发送任何按键"],
+"Alcuni giochi online la vietano: Counter-Strike 2, per esempio, ti espelle dalla partita. Usarla è una tua scelta, a tuo rischio.":["Some online games forbid this: Counter-Strike 2, for example, kicks you from the match. Using it is your choice, at your own risk.","部分网络游戏禁止此功能，例如《反恐精英 2》会将你踢出对局。是否使用由你决定，风险自负。"],
+"Una macro è una fila di tasti che il PC preme al posto tuo.":["A macro is a series of keys the PC presses for you.","宏是由电脑代替你依次按下的一串按键。"],
+"Nuova macro":["New macro","新建宏"],
+"Alcuni giochi online vietano le macro: usarle è a tuo rischio.":["Some online games forbid macros: use them at your own risk.","部分网络游戏禁止使用宏，风险自负。"],
+"Le tue macro":["Your macros","我的宏"],
+"Nome della macro":["Macro name","宏名称"],
+"Ferma":["Stop","停止"],
+"Registra":["Record","录制"],
+"Prova":["Test","测试"],
+"Sto registrando: premi i tasti nell’ordine che vuoi.":["Recording: press the keys in the order you want.","正在录制：请按顺序按下按键。"],
+"Trascina per spostare":["Drag to move","拖动以移动"],
+"Premi":["Press","按下"],
+"Rilascia":["Release","松开"],
+"Aspetta":["Wait","等待"],
+"Attesa in millisecondi, passaggio {0}":["Delay in milliseconds, step {0}","等待毫秒数，第 {0} 步"],
+"Sposta su":["Move up","上移"],
+"Sposta giù":["Move down","下移"],
+"Togli":["Remove","移除"],
+"I passaggi compaiono qui.":["Steps will appear here.","步骤将显示在这里。"],
+"Premi Registra e digita i tasti: compaiono qui, uno per riga.":["Press Record and type the keys: they appear here, one per line.","点击“录制”并按键，步骤会逐行显示在这里。"],
+"Premi il tasto…":["Press the key…","请按键…"],
+"Tasto":["Key","按键"],
+"Attesa":["Delay","等待"],
+"Svuota":["Clear","清空"],
+"Attese quando registri":["Delays while recording","录制时的延时"],
+"Come le digiti":["As you type them","按实际输入"],
+"Sempre uguali":["Always the same","固定"],
+"Nessuna":["None","无"],
+"Attesa fissa in millisecondi":["Fixed delay in milliseconds","固定延时（毫秒）"],
+"Porta tutte a {0} ms":["Set all to {0} ms","全部设为 {0} 毫秒"],
+"Ripetizioni":["Repeat","重复"],
+"Numero di ripetizioni":["Number of repeats","重复次数"],
+"volta":["time","次"],
+"volte":["times","次"],
+"Scorciatoia":["Shortcut","快捷键"],
+"Premila di nuovo per fermare la macro.":["Press it again to stop the macro.","再按一次可停止宏。"],
+"Assegnata a":["Assigned to","已分配给"],
+"{0} <span class=\"soft\">nel profilo {1}</span>":["{0} <span class=\"soft\">in profile {1}</span>","{0} <span class=\"soft\">（配置：{1}）</span>"],
+"Nessun tasto. La assegni dalla sezione Tasti.":["No key. Assign it from the Keys section.","未分配。可在“按键”栏目中分配。"],
+"Duplica":["Duplicate","复制"],
+"Effetto":["Effect","灯效"],
+"Regolazioni":["Adjustments","调节"],
+"Luminosità":["Brightness","亮度"],
+"{0} su 5":["{0} of 5","{0} / 5"],
+"Velocità":["Speed","速度"],
+"Lenta":["Slow","慢"],
+"Media":["Medium","中"],
+"Veloce":["Fast","快"],
+"In questo profilo non hai ancora scelto un effetto: la tastiera tiene le luci che ha adesso.":["You haven’t chosen an effect in this profile yet, so the keyboard keeps its current lighting.","此配置尚未选择灯效，键盘将保持当前灯光。"],
+"L’anteprima è indicativa: movimento e colori veri li decide la tastiera.":["The preview is approximate: the keyboard decides the actual motion and colors.","预览仅供参考，实际动态和颜色由键盘决定。"],
+"Nome":["Name","名称"],
+"Contenuto":["Contents","内容"],
+"Nome del profilo":["Profile name","配置名称"],
+"Nessun tasto modificato":["No remapped keys","无改键"],
+"{0} tasto modificato":["{0} remapped key","{0} 个改键"],
+"{0} tasti modificati":["{0} remapped keys","{0} 个改键"],
+"Snap Key acceso":["Snap Key on","Snap Key 开"],
+"Snap Key spento":["Snap Key off","Snap Key 关"],
+"luci {0}":["{0} lighting","灯效：{0}"],
+"luci non scelte":["lighting not set","未设置灯光"],
+"In uso":["In use","使用中"],
+"Usa":["Use","使用"],
+"Duplica {0}":["Duplicate {0}","复制 {0}"],
+"Elimina {0}":["Delete {0}","删除 {0}"],
+"Serve almeno un profilo":["At least one profile is required","至少需要一个配置"],
+"Lingua":["Language","语言"],
+"Tema":["Theme","主题"],
+"Chiaro":["Light","浅色"],
+"Scuro":["Dark","深色"],
+"Come Windows":["Match Windows","跟随 Windows"],
+"Avvio":["Startup","启动"],
+"Apri all’avvio di Windows":["Open when Windows starts","随 Windows 启动"],
+"Parti ridotto vicino all’orologio":["Start minimized to the tray","启动时最小化到托盘"],
+"Macro, Snap Key e tasti modificati funzionano solo a programma aperto.":["Macros, Snap Key and remapped keys only work while the app is open.","宏、Snap Key 和改键仅在程序运行时有效。"],
+"Giochi online":["Online games","网络游戏"],
+"Tutto resta attivo anche mentre giochi.":["Everything stays active while you play.","游戏时所有功能保持启用。"],
+"Alcuni giochi vietano macro o Snap Key e possono espellerti o bannarti. Usarle è una tua scelta, a tuo rischio.":["Some games forbid macros or Snap Key and may kick or ban you. Using them is your choice, at your own risk.","部分游戏禁止使用宏或 Snap Key，可能会踢出或封禁你。是否使用由你决定，风险自负。"],
+"Copia di sicurezza":["Backup","备份"],
+"Esporta tutto":["Export all","全部导出"],
+"Importa":["Import","导入"],
+"DK61SE non trovata":["DK61SE not found","未找到 DK61SE"],
+"Tastiera senza nome":["Unnamed keyboard","未命名键盘"],
+"{0}, codice {1}":["{0}, code {1}","{0}，代码 {1}"],
+", firmware {0}":[", firmware {0}","，固件 {0}"],
+"Ripristina luci di fabbrica":["Restore factory lighting","恢复出厂灯光"],
+"Non è questa":["Not this one","不是这个"],
+"Scorciatoie":["Shortcuts","快捷键"],
+"Generali":["General","常规"],
+"Sospendi o riattiva tutto":["Pause or resume everything","暂停或恢复全部功能"],
+"Accendi o spegni Snap Key":["Turn Snap Key on or off","开启或关闭 Snap Key"],
+"Passa al profilo dopo":["Switch to next profile","切换到下一个配置"],
+"Avvia una macro":["Run a macro","运行宏"],
+"Passa a un profilo":["Switch to a profile","切换到指定配置"],
+"Premi i tasti":["Press the keys","请按快捷键"],
+"Esc annulla":["Esc cancels","按 Esc 取消"],
+"Cambia scorciatoia: {0}":["Change shortcut: {0}","更改快捷键：{0}"],
+"Togli scorciatoia: {0}":["Remove shortcut: {0}","移除快捷键：{0}"],
+"Cambia":["Change","更改"],
+"È aperto anche il vecchio programma della tastiera (ShinetekTools). Chiudilo: due programmi insieme si disturbano.":["The old keyboard software (ShinetekTools) is also open. Close it: the two interfere with each other.","旧的键盘软件（ShinetekTools）也在运行。请将其关闭，两个程序会互相干扰。"],
+"DK61SE non trovata. Collegala con il cavo USB: puoi intanto preparare profili e macro.":["DK61SE not found. Connect it with the USB cable. You can set up profiles and macros in the meantime.","未找到 DK61SE。请用 USB 线连接键盘。在此期间可以先设置配置和宏。"],
+"Ho trovato “{0}” (codice {1}). È la tua DK61SE? Finché non confermi non le invio niente.":["Found “{0}” (code {1}). Is this your DK61SE? Nothing is sent to it until you confirm.","找到“{0}”（代码 {1}）。这是你的 DK61SE 吗？确认之前不会向它发送任何数据。"],
+"Sì, è la mia":["Yes, it’s mine","是的，是我的"],
+"Tutto sospeso: la tastiera funziona come appena comprata.":["Everything is paused: the keyboard works as it did out of the box.","所有功能已暂停，键盘按出厂方式工作。"],
+"{0} ora fa: {1}":["{0} is now: {1}","{0} 当前为：{1}"],
+"Profilo {0}":["Profile {0}","配置 {0}"],
+"Macro {0}":["Macro {0}","宏 {0}"],
+"{0} copia":["{0} copy","{0} 副本"],
+"{0} è già in una coppia. Scegline un altro.":["{0} is already in a pair. Choose another key.","{0} 已在组合中，请选择其他按键。"],
+"{0} eliminato. Puoi annullare in alto.":["{0} deleted. You can undo it at the top.","已删除 {0}，可在顶部撤销。"],
+"Spento: passano così come li premi":["Off: keys go through as you press them","已关闭：按键原样发送"],
+"Al gioco arriva {0}":["The game receives {0}","游戏收到 {0}"],
+"Al gioco non arriva niente":["The game receives nothing","游戏未收到按键"],
+"Questo tasto non si può usare":["This key can’t be used","无法使用此按键"],
+"Aggiungi Ctrl, Alt o Win, altrimenti partirebbe mentre scrivi.":["Add Ctrl, Alt or Win, otherwise it would trigger while you type.","请加上 Ctrl、Alt 或 Win，否则打字时会误触发。"],
+"Shift da solo serve per le maiuscole: aggiungi Ctrl o Alt.":["Shift alone is used for capitals: add Ctrl or Alt.","单独的 Shift 用于输入大写，请加上 Ctrl 或 Alt。"],
+"{0} la usa già Windows. Scegline un’altra.":["{0} is already used by Windows. Choose another.","{0} 已被 Windows 使用，请选择其他快捷键。"],
+"{0} è già di “{1}”. Scegline un’altra.":["{0} is already used by “{1}”. Choose another.","{0} 已用于“{1}”，请选择其他快捷键。"],
+"C’è già una macro con questo nome":["A macro with this name already exists","已存在同名的宏"],
+"Il nome non può essere vuoto":["The name can’t be empty","名称不能为空"],
+"Spazio":["Space","空格"],
+"Canc":["Delete","Delete"],
+"Ins":["Insert","Insert"],
+"Fine":["End","End"],
+"Pag su":["Page Up","Page Up"],
+"Pag giù":["Page Down","Page Down"],
+"Stamp":["Print Screen","Print Screen"],
+"Freccia su":["Up arrow","上箭头"],
+"Freccia giù":["Down arrow","下箭头"],
+"Freccia sinistra":["Left arrow","左箭头"],
+"Freccia destra":["Right arrow","右箭头"],
+"Volume su":["Volume up","音量加"],
+"Volume giù":["Volume down","音量减"],
+"Muto":["Mute","静音"],
+"Play/Pausa":["Play/Pause","播放/暂停"],
+"Brano dopo":["Next track","下一曲"],
+"Brano prima":["Previous track","上一曲"],
+"Calcolatrice":["Calculator","计算器"],
+"Posta":["Mail","邮件"],
+"Browser":["Browser","浏览器"],
+"Questo PC":["This PC","此电脑"],
+"Vol +":["Vol +","音量+"],
+"Vol −":["Vol −","音量−"],
+"Play":["Play","播放"],
+"Succ.":["Next","下一曲"],
+"Prec.":["Prev","上一曲"],
+"Calc":["Calc","计算器"],
+"PC":["PC","电脑"],
+"Off":["Off","禁用"],
+"PgSu":["PgUp","PgUp"],
+"PgGiù":["PgDn","PgDn"],
+"StampB":["PrtSc","PrtSc"],
+"CancB":["Del","Del"],
+"Fisso":["Fixed","恒亮模式"],
+"Respiro":["Breathing","呼吸模式"],
+"Mare":["Sea","指点江山"],
+"Onda":["Wave","随波逐流"],
+"Fioritura":["Blossom","花开富贵"],
+"Cometa":["Comet","彗星追尾"],
+"Collisione":["Collision","来回碰撞"],
+"Increspature":["Ripple","涟漪扩散"],
+"Istantaneo":["Instant","一触即发"],
+"Ombra":["Shadow","如影随形"],
+"Volo casuale":["Random flight","随机飞舞"],
+"Mulino a vento":["Windmill","旋转风车"],
+"Tempesta rotante":["Rotating storm","旋转风暴"],
+"Scansione laterale":["Side scan","左右扫描"],
+"Scansione progressiva":["Progressive scan","逐行扫描"],
+"Stelle":["Stars","繁星点点"],
+"Fuoco incrociato":["Crossfire","十字交火"],
+"Cascata colorata":["Color waterfall","七彩瀑布"],
+"Flusso neon":["Neon stream","川流不息"]};
+const LANGS=[['en','English'],['zh','简体中文'],['it','Italiano']];
+const t=(x,...a)=>{const r=O.lang=='it'?({PgSu:'Pag↑',PgGiù:'Pag↓',StampB:'Stamp',CancB:'Canc'}[x]||(x=='Una macro'?'Macro':x=='Annulla modifica'?'Annulla':x)):TR[x]?.[O.lang=='zh'?1:0]??x;return a.length?r.replace(/\{(\d)\}/g,(_,i)=>a[i]):r};
+/* nomi dei tasti, anche nelle combinazioni */
+const kn=x=>x?x.split(' + ').map(y=>t(y)).join(' + '):'';
 const IC={kb:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>',snap:'<path d="M8 4 4 8l4 4M4 8h16M16 12l4 4-4 4M20 16H4"/>',mac:'<path d="M4 6h10M4 12h7M4 18h7M16 11l5 3.5-5 3.5z"/>',sun:'<circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>',prof:'<rect x="3" y="7" width="13" height="13" rx="2"/><path d="M8 4h11a2 2 0 0 1 2 2v10"/>',set:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>',undo:'<path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3"/>',redo:'<path d="m16 5 4 4-4 4M20 9H10a5 5 0 0 0 0 10h3"/>',plus:'<path d="M12 5v14M5 12h14"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',down:'<path d="m6 9 6 6 6-6"/>',up:'<path d="m6 15 6-6 6 6"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',bin:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',play:'<path d="m7 5 12 7-12 7z"/>',rec:'<circle cx="12" cy="12" r="6" fill="currentColor"/>',stop:'<rect x="7" y="7" width="10" height="10" rx="1" fill="currentColor"/>',grip:'<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.6"/>',pen:'<path d="m4 20 1-4L16 5l3 3L8 19z"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 const parse=s=>s.split(' ').map(k=>{const[a,w]=k.split(':');return[a,+w||1]});
 const ROWS=[parse('Esc 1 2 3 4 5 6 7 8 9 0 - = Backspace:2'),parse('Tab:1.5 Q W E R T Y U I O P [ ] \\:1.5'),parse("Caps:1.75 A S D F G H J K L ; ' Enter:2.25"),parse('Shift:2.25 Z X C V B N M , . / Shift:2.75'),parse('Ctrl:1.25 Win:1.25 Alt:1.25 Spazio:6.25 Alt:1.25 Menu:1.25 Ctrl:1.25 Fn:1.25')];
 const UP={1:'!',2:'@',3:'#',4:'$',5:'%',6:'^',7:'&',8:'*',9:'(',0:')','-':'_','=':'+','[':'{',']':'}','\\':'|',';':':',"'":'"',',':'<','.':'>','/':'?'};
 const POS=[];ROWS.forEach((r,y)=>{let x=0;r.forEach(([k,w],i)=>{POS.push({id:y+'-'+i,k,x:(x+w/2)/15,y:y/4});x+=w})});
-const label=id=>{const[y,x]=id.split('-');return ROWS[y][x][0]},side=id=>{const k=label(id);return POS.filter(p=>p.k==k).length>1?k+(+id.split('-')[1]<3?' sinistro':' destro'):k};
+const label=id=>{const[y,x]=id.split('-');return ROWS[y][x][0]},side=id=>{const k=label(id);return POS.filter(p=>p.k==k).length>1?t(+id.split('-')[1]<3?'{0} sinistro':'{0} destro',kn(k)):kn(k)};
 const CATS={Caratteri:['key',[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890-=[]\\;\',./']],Funzione:['key',['F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','F11','F12','Esc','Tab','Caps','Enter','Spazio','Backspace','Ctrl','Shift','Alt','Win','Menu']],Navigazione:['key',['Freccia su','Freccia giù','Freccia sinistra','Freccia destra','Canc','Ins','Home','Fine','Pag su','Pag giù','Stamp']],Multimedia:['media',['Volume su','Volume giù','Muto','Play/Pausa','Brano dopo','Brano prima','Calcolatrice','Posta','Browser','Questo PC']],Macro:['macro',[]]};
-const SHORT={'Volume su':'Vol +','Volume giù':'Vol −','Play/Pausa':'Play','Brano dopo':'Succ.','Brano prima':'Prec.','Calcolatrice':'Calc','Questo PC':'PC','Freccia su':'↑','Freccia giù':'↓','Freccia sinistra':'←','Freccia destra':'→',Disattivato:'Off'};
+const SHORT={'Volume su':'Vol +','Volume giù':'Vol −','Play/Pausa':'Play','Brano dopo':'Succ.','Brano prima':'Prec.','Calcolatrice':'Calc','Questo PC':'PC','Freccia su':'↑','Freccia giù':'↓','Freccia sinistra':'←','Freccia destra':'→',Disattivato:'Off','Pag su':'PgSu','Pag giù':'PgGiù',Stamp:'StampB',Canc:'CancB'};
+const cap=v=>v.split(' + ').map(x=>t(SHORT[x]||x)).join('+\u200b'),val=m=>m[0]=='macro'?m[1]:kn(m[1]);
 const FX=['Fisso','Respiro','Mare','Onda','Fioritura','Cometa','Collisione','Increspature','Istantaneo','Ombra','Volo casuale','Mulino a vento','Tempesta rotante','Scansione laterale','Scansione progressiva','Stelle','Fuoco incrociato','Cascata colorata','Flusso neon'];
 const MODES=[['last','Vince l’ultimo premuto','Cambi direzione all’istante'],['first','Vince il primo premuto','Il secondo aspetta che lasci il primo'],['none','Si annullano','Con tutti e due premuti non parte niente']];
 const prof=(name,map,fx,b,s,sn,key)=>({name,map,lit:false,fx,b,s,key,on:{map:true,macro:true},snap:{on:sn,mode:'last',pairs:[{a:'2-1',b:'2-3',on:true},{a:'1-2',b:'2-2',on:true}]}});
 /* D: profili e macro (annullabili). O: preferenze. ST: stato che arriva dal programma. S: stato della finestra */
-let D,O,ST;const post=(t,v)=>chrome.webview.postMessage({t,v});let sentD='',paused=false;
+let D,O,ST;const post=(ty,v)=>chrome.webview.postMessage({t:ty,v});let sentD='',paused=false;
 const sync=()=>{const j=JSON.stringify(D);if(j!=sentD){sentD=j;post('data',D)}},pause=()=>{const v=document.hasFocus()&&(S.cap!=null||S.page=='Snap Key');if(v!=paused){paused=v;post('pause',v)}};
 const S={page:'Tasti',sel:'2-0',cat:null,q:'',mods:[],mac:0,menu:false,cap:null,err:null,pick:null,delay:'real',ms:50};
 const P=()=>D.profiles[D.p],M=()=>D.macros[S.mac],past=[],future=[];
@@ -154,51 +403,53 @@ let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearT
 const MODK=['Ctrl','Alt','Shift','Win'];
 const nameOf=e=>{const c=e.code||'';if(/^Key/.test(c))return c[3];if(/^Digit/.test(c))return c[5];return({Space:'Spazio',Escape:'Esc',ShiftLeft:'Shift',ShiftRight:'Shift',ControlLeft:'Ctrl',ControlRight:'Ctrl',AltLeft:'Alt',AltRight:'Alt',MetaLeft:'Win',MetaRight:'Win',CapsLock:'Caps',ContextMenu:'Menu',Delete:'Canc',Insert:'Ins',End:'Fine',PageUp:'Pag su',PageDown:'Pag giù',ArrowUp:'Freccia su',ArrowDown:'Freccia giù',ArrowLeft:'Freccia sinistra',ArrowRight:'Freccia destra',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/'})[c]||e.key};
 const combo=e=>[e.ctrlKey&&'Ctrl',e.altKey&&'Alt',e.shiftKey&&'Shift',e.metaKey&&'Win',nameOf(e)].filter(Boolean).join(' + ');
-const sw=(id,l,v,c='',a='')=>`<button class="sw ${c}" role="switch" id="${id}" aria-checked="${!!v}" ${a}>${l}</button>`,kc=(t,c='',d='')=>`<span class="kc ${c}" ${d}><span>${esc(t)}</span></span>`;
-const shorts=()=>[{g:'Generali',id:'g:sus',n:'Sospendi o riattiva tutto',o:D.keys,k:'sus'},{id:'g:snap',n:'Accendi o spegni Snap Key',o:D.keys,k:'snap'},{id:'g:next',n:'Passa al profilo dopo',o:D.keys,k:'next'},...D.macros.map((m,i)=>({g:i?'':'Avvia una macro',id:'m:'+i,n:m.name,o:m,k:'key'})),...D.profiles.map((p,i)=>({g:i?'':'Passa a un profilo',id:'p:'+i,n:p.name,o:p,k:'key'}))];
-const keyBtn=s=>S.cap==s.id?'<span class="row"><b style="color:var(--acc)">Premi i tasti</b><span class="soft">Esc annulla</span></span>':`<span class="row">${s.o[s.k]?`<kbd>${esc(s.o[s.k])}</kbd>`:'<span class="soft">Nessuna</span>'}<button class="ib" data-short="${s.id}" aria-label="Cambia scorciatoia: ${esc(s.n)}" title="Cambia">${ic('pen')}</button><button class="ib" data-clear="${s.id}" aria-label="Togli scorciatoia: ${esc(s.n)}" title="Togli" ${s.o[s.k]?'':'disabled'}>${ic('x')}</button></span>`;
+const sw=(id,l,v,c='',a='')=>`<button class="sw ${c}" role="switch" id="${id}" aria-checked="${!!v}" ${a}>${l}</button>`,kc=(x,c='',d='')=>`<span class="kc ${c}" ${d}><span>${esc(kn(x))}</span></span>`;
+const shorts=()=>[{g:t('Generali'),id:'g:sus',n:t('Sospendi o riattiva tutto'),o:D.keys,k:'sus'},{id:'g:snap',n:t('Accendi o spegni Snap Key'),o:D.keys,k:'snap'},{id:'g:next',n:t('Passa al profilo dopo'),o:D.keys,k:'next'},...D.macros.map((m,i)=>({g:i?'':t('Avvia una macro'),id:'m:'+i,n:m.name,o:m,k:'key'})),...D.profiles.map((p,i)=>({g:i?'':t('Passa a un profilo'),id:'p:'+i,n:p.name,o:p,k:'key'}))];
+const keyBtn=s=>S.cap==s.id?`<span class="row"><b style="color:var(--acc)">${t('Premi i tasti')}</b><span class="soft">${t('Esc annulla')}</span></span>`:`<span class="row">${s.o[s.k]?`<kbd>${esc(kn(s.o[s.k]))}</kbd>`:`<span class="soft">${t('Nessuna')}</span>`}<button class="ib" data-short="${s.id}" aria-label="${t('Cambia scorciatoia: {0}',esc(s.n))}" title="${t('Cambia')}">${ic('pen')}</button><button class="ib" data-clear="${s.id}" aria-label="${t('Togli scorciatoia: {0}',esc(s.n))}" title="${t('Togli')}" ${s.o[s.k]?'':'disabled'}>${ic('x')}</button></span>`;
 const errOf=id=>S.err?.id==id?`<p class="err" role="alert">${esc(S.err.t)}</p>`:'';
 
+const dlgH=()=>`<h2>${t('Ripristinare le luci di fabbrica?')}</h2><p class="soft" style="margin:8px 0 24px">${t('La tastiera torna all’effetto con cui è uscita di fabbrica. Profili e macro salvati sul PC restano.')}</p><div class="row" style="justify-content:flex-end"><button class="btn" id="no">${t('Annulla')}</button><button class="btn bad" id="yes">${t('Ripristina luci')}</button></div>`;
 const NAV=[['Tastiera',[['Tasti','kb'],['Snap Key','snap'],['Macro','mac'],['Luci','sun']]],['Programma',[['Profili','prof'],['Impostazioni','set']]]];
-const navH=()=>`<div class="dev ${{ready:'',found:'ask',none:'off'}[ST.dev]}"><div class="tiny" aria-hidden="true">${ROWS.map(r=>`<div>${r.map(k=>`<i style="--w:${k[1]}"></i>`).join('')}</div>`).join('')}</div><div><b>DK61SE</b><small>${ST.sim?'Simulazione':{ready:'Collegata',found:'Da confermare',none:'Non trovata'}[ST.dev]}</small></div></div>${NAV.map(([g,a])=>`<h3>${g}</h3>${a.map(([n,i])=>`<button class="it" data-n="${n}" title="${n}" ${n==S.page?'aria-current="page"':''}>${ic(i)}<span>${n}</span></button>`).join('')}`).join('')}<div class="foot">Versione ${esc(ST.ver)}<br><button class="lk" id="github" title="Apri github.com/Cavepale nel browser">github.com/Cavepale</button></div>`;
+const navH=()=>`<div class="dev ${{ready:'',found:'ask',none:'off'}[ST.dev]}"><div class="tiny" aria-hidden="true">${ROWS.map(r=>`<div>${r.map(k=>`<i style="--w:${k[1]}"></i>`).join('')}</div>`).join('')}</div><div><b>DK61SE</b><small>${ST.sim?t('Simulazione'):{ready:t('Collegata'),found:t('Da confermare'),none:t('Non trovata')}[ST.dev]}</small></div></div>${NAV.map(([g,a])=>`<h3>${t(g)}</h3>${a.map(([n,i])=>`<button class="it" data-n="${n}" title="${t(n)}" ${n==S.page?'aria-current="page"':''}>${ic(i)}<span>${t(n)}</span></button>`).join('')}`).join('')}<div class="foot">${t('Versione {0}',esc(ST.ver))}<br><button class="lk" id="github" title="${t('Apri github.com/Cavepale nel browser')}">github.com/Cavepale</button></div>`;
 const topH=()=>{const p=P();return `<button class="pick" id="menu" aria-expanded="${S.menu}" aria-haspopup="true"><span class="mono">${esc(p.name[0].toUpperCase())}</span><b>${esc(p.name)}</b>${ic('down')}</button>
-${S.menu?`<div class="menu"><ul>${D.profiles.map((q,i)=>`<li><button data-p="${i}" aria-pressed="${i==D.p}"><span class="mono" style="flex:none">${esc(q.name[0].toUpperCase())}</span><span>${esc(q.name)}</span><small class="soft">${esc(q.key)}</small></button></li>`).join('')}</ul><hr><button id="newp">${ic('plus')}<span>Nuovo profilo</span></button><button data-n="Profili">${ic('prof')}<span>Gestisci profili</span></button></div>`:''}
-<div class="gap"></div><button class="chip" role="switch" id="t-map" aria-checked="${p.on.map}">Tasti modificati</button><button class="chip" role="switch" id="t-snap" aria-checked="${p.snap.on}">Snap Key</button><button class="chip" role="switch" id="t-macro" aria-checked="${p.on.macro}">Macro</button><div class="bar"></div><button class="ib" id="undo" aria-label="Annulla" title="Annulla (Ctrl + Z)" ${past.length?'':'disabled'}>${ic('undo')}</button><button class="ib" id="redo" aria-label="Ripeti" title="Ripeti (Ctrl + Y)" ${future.length?'':'disabled'}>${ic('redo')}</button><button class="btn" id="sus">${ST.sus?'Riattiva':'Sospendi'}</button>`};
+${S.menu?`<div class="menu"><ul>${D.profiles.map((q,i)=>`<li><button data-p="${i}" aria-pressed="${i==D.p}"><span class="mono" style="flex:none">${esc(q.name[0].toUpperCase())}</span><span>${esc(q.name)}</span><small class="soft">${esc(kn(q.key))}</small></button></li>`).join('')}</ul><hr><button id="newp">${ic('plus')}<span>${t('Nuovo profilo')}</span></button><button data-n="Profili">${ic('prof')}<span>${t('Gestisci profili')}</span></button></div>`:''}
+<div class="gap"></div><button class="chip" role="switch" id="t-map" aria-checked="${p.on.map}">${t('Tasti modificati')}</button><button class="chip" role="switch" id="t-snap" aria-checked="${p.snap.on}">${t('Snap Key')}</button><button class="chip" role="switch" id="t-macro" aria-checked="${p.on.macro}">${t('Macro')}</button><div class="bar"></div><button class="ib" id="undo" aria-label="${t('Annulla modifica')}" title="${t('Annulla (Ctrl + Z)')}" ${past.length?'':'disabled'}>${ic('undo')}</button><button class="ib" id="redo" aria-label="${t('Ripeti')}" title="${t('Ripeti (Ctrl + Y)')}" ${future.length?'':'disabled'}>${ic('redo')}</button><button class="btn" id="sus">${ST.sus?t('Riattiva'):t('Sospendi')}</button>`};
 function kb(kind){const p=P();return `<div class="stage"><div class="kb ${kind=='lit'?'lit':''} ${ST.sus?'sus':''}" id="kb">${ROWS.map((r,y)=>`<div class="kr">${r.map(([k,w],x)=>{const id=y+'-'+x,m=kind=='map'&&p.map[id],q=kind=='snap'&&p.snap.pairs.find(q=>q.a==id||q.b==id),fn=k=='Fn',hot=(m&&(m[0]=='macro'?p.on.macro:p.on.map))||(q&&q.on&&p.snap.on)||(S.pick&&S.pick==id);
- const top=m?m[0]=='macro'?'Macro':SHORT[m[1]]||m[1]:k,sup=m?k:kind=='snap'?'':UP[k]||'',in2=`<span><span>${sup?`<sup>${esc(sup)}</sup>`:''}<em>${esc(top)}</em></span></span>`,cls=`k ${k.length>1&&!m?'m':''} ${hot?'x':''} ${m?.[0]=='off'?'no':''} ${fn&&kind!='lit'?'fn':''}`;
- return kind=='lit'?`<div class="${cls}" style="--w:${w};--l:0;--hue:0">${in2}</div>`:`<button class="${cls}" style="--w:${w}" data-k="${id}" ${fn||(kind=='snap'&&S.pick==null)?'disabled':''} ${kind=='map'?`aria-pressed="${id==S.sel}"`:''} aria-label="${esc(side(id)+(m?', ora fa '+m[1]:''))}" title="${fn?'Il PC non vede il tasto Fn: non si può modificare':esc(m?side(id)+': '+m[1]:side(id))}">${in2}</button>`}).join('')}</div>`).join('')}</div></div>`}
+ const top=m?m[0]=='macro'?t('Una macro'):cap(m[1]):kn(k),sup=m?kn(k):kind=='snap'?'':UP[k]||'',in2=`<span><span>${sup?`<sup>${esc(sup)}</sup>`:''}<em>${esc(top)}</em></span></span>`,cls=`k ${k.length>1&&!m?'m':''} ${hot?'x':''} ${m?.[0]=='off'?'no':m?.[0]=='combo'?'cb':''} ${fn&&kind!='lit'?'fn':''}`;
+ return kind=='lit'?`<div class="${cls}" style="--w:${w};--l:0;--hue:0">${in2}</div>`:`<button class="${cls}" style="--w:${w}" data-k="${id}" ${fn||(kind=='snap'&&S.pick==null)?'disabled':''} ${kind=='map'?`aria-pressed="${id==S.sel}"`:''} aria-label="${esc(m?t('{0}, ora fa {1}',side(id),val(m)):side(id))}" title="${fn?t('Il PC non vede il tasto Fn: non si può modificare'):esc(m?side(id)+': '+val(m):side(id))}">${in2}</button>`}).join('')}</div>`).join('')}</div></div>`}
 
 function catalog(){const cur=P().map[S.sel],q=S.q.trim().toLowerCase(),cat=S.cat||(cur?.[0]=='macro'?'Macro':cur?.[0]=='media'?'Multimedia':cur?.[0]=='key'?Object.keys(CATS).find(c=>CATS[c][1].includes(cur[1]))||'Caratteri':'Caratteri');
- const all=Object.entries(CATS).flatMap(([c,[t,a]])=>(c=='Macro'?D.macros.map(m=>m.name):a).map(v=>[c,t,v]));
- const list=q?all.filter(a=>a[2].toLowerCase().includes(q)):all.filter(a=>a[0]==cat),wide=list.some(a=>a[2].length>5);
- return {cat,html:list.length?`<div class="cat ${wide?'wide':''}">${list.map(([,t,v])=>{const now=t=='key'&&S.mods.length?[...S.mods,v].join(' + '):v;return `<button class="tk" draggable="true" data-v="${esc(v)}" data-ty="${t}" aria-pressed="${cur?.[1]==now}">${esc(v)}</button>`}).join('')}</div>`:`<div class="empty"><p>${q?'Nessun tasto con questo nome.':'Non hai ancora macro. Creane una nella sezione Macro.'}</p></div>`}}
-function pTasti(){const k=side(S.sel),c=P().map[S.sel],g=catalog();return `<div class="h"><h1>Tasti</h1></div>${kb('map')}<div class="grid g-keys"><section class="panel"><header><h2>${esc(k)}</h2></header><div class="big">${kc(label(S.sel))}${c?`${ic('redo').replace(/<path.*/,'<path d="M4 12h15M13 6l6 6-6 6"/></svg>')}${kc(c[0]=='macro'?'Macro':SHORT[c[1]]||c[1],'x')}`:''}</div><dl class="facts" style="margin-top:0"><dt>Ora fa</dt><dd>${esc(c?c[1]:label(S.sel))}</dd><dt>Tipo</dt><dd>${c?({key:'Altro tasto',combo:'Combinazione',media:'Multimedia',macro:'Macro',off:'Spento'})[c[0]]:'Originale'}</dd></dl><div class="row wrap" style="margin-top:auto;gap:8px"><button class="btn" id="off" ${c?.[0]=='off'?'disabled':''}>Disattiva</button><button class="btn" id="reset" ${c?'':'disabled'}>Originale</button></div></section>
-<section class="panel"><header style="flex-wrap:wrap"><div class="tabs" style="flex:1" role="group" aria-label="Categorie">${Object.keys(CATS).map(n=>`<button data-cat="${n}" aria-pressed="${!S.q&&n==g.cat}">${n}</button>`).join('')}</div><input type="search" id="q" placeholder="Cerca un tasto" aria-label="Cerca un tasto" value="${esc(S.q)}" style="width:150px"></header><div class="row wrap" style="margin-bottom:12px;gap:8px"><span class="soft">Insieme a</span><div class="mods" role="group" aria-label="Tasti da tenere premuti">${MODK.map(m=>`<button data-mod="${m}" aria-pressed="${S.mods.includes(m)}">${m}</button>`).join('')}</div><div class="gap"></div><button class="btn" id="capk">${S.cap=='key'?'Premi ora…':'Premi sulla tastiera'}</button></div><div class="scroll" id="cat">${g.html}</div><p class="soft" style="padding-top:8px;font-size:12.5px">Clicca per assegnare a ${esc(k)}, oppure trascina su un tasto qualsiasi.</p></section></div>`}
-function pSnap(){const s=P().snap;return `<div class="h"><h1>Snap Key</h1></div>${kb('snap')}<div class="grid g-snap"><section class="panel"><header><h2>Coppie di tasti</h2>${S.pick==null?`<button class="btn" id="addpair">${ic('plus')}Aggiungi coppia</button>`:`<b style="color:var(--acc)">${S.pick===''?'Clicca il primo tasto':'Ora il tasto opposto a '+esc(label(S.pick))}</b><button class="btn" id="nopick">Annulla</button>`}</header>${errOf('pair')}<div class="scroll">${s.pairs.map((q,i)=>`<div class="pair ${q.on&&s.on?'':'off'}" data-pair="${i}"><span class="row" style="gap:4px">${kc(label(q.a),'',`data-kk="${esc(label(q.a))}"`)}${kc(label(q.b),'',`data-kk="${esc(label(q.b))}"`)}</span><span class="out soft">Tienili premuti per provare</span>${sw('pr-'+i,'',q.on,'',`aria-label="Coppia ${esc(label(q.a)+' e '+label(q.b))}"`)}<button class="ib" data-delpair="${i}" aria-label="Elimina coppia ${esc(label(q.a)+' e '+label(q.b))}" title="Elimina">${ic('bin')}</button></div>`).join('')||'<div class="empty"><p>Nessuna coppia. Aggiungine una con due tasti opposti, come A e D.</p></div>'}</div></section>
-<section class="panel"><header><h2>Quando li premi insieme</h2></header><div class="scroll"><div class="sec" role="radiogroup" aria-label="Quando li premi insieme">${MODES.map(([v,n,d])=>`<label class="opt"><input type="radio" name="mode" value="${v}" ${s.mode==v?'checked':''}><b style="font-weight:600">${n}</b><small>${d}</small></label>`).join('')}</div><p style="color:var(--warn)">Alcuni giochi online la vietano: Counter-Strike 2, per esempio, ti espelle dalla partita. Usarla è una tua scelta, a tuo rischio.</p></div></section></div>`}
-function pMacro(){const m=M(),rec=S.cap=='rec';if(!m)return `<div class="h"><h1>Macro</h1></div><section class="panel" style="flex:1"><div class="empty"><p>Una macro è una fila di tasti che il PC preme al posto tuo.</p><button class="btn go" id="newm">${ic('plus')}Nuova macro</button></div></section>`;
+ const all=Object.entries(CATS).flatMap(([c,[ty,a]])=>(c=='Macro'?D.macros.map(m=>m.name):a).map(v=>[c,ty,v]));
+ const list=q?all.filter(a=>val([a[1],a[2]]).toLowerCase().includes(q)):all.filter(a=>a[0]==cat),wide=list.some(a=>{const x=val([a[1],a[2]]);return x.length>5||/[\u4e00-\u9fff]{3}/.test(x)});
+ return {cat,html:list.length?`<div class="cat ${wide?'wide':''}">${list.map(([,t0,v])=>{const now=t0=='key'&&S.mods.length?[...S.mods,v].join(' + '):v;return `<button class="tk" draggable="true" data-v="${esc(v)}" data-ty="${t0}" aria-pressed="${cur?.[1]==now}">${esc(val([t0,v]))}</button>`}).join('')}</div>`:`<div class="empty"><p>${q?t('Nessun tasto con questo nome.'):t('Non hai ancora macro. Creane una nella sezione Macro.')}</p></div>`}}
+function pTasti(){const k=side(S.sel),c=P().map[S.sel],g=catalog();return `<div class="h"><h1>${t('Tasti')}</h1></div>${kb('map')}<div class="grid g-keys"><section class="panel"><header><h2>${esc(k)}</h2></header><div class="big">${kc(label(S.sel))}${c?`${ic('redo').replace(/<path.*/,'<path d="M4 12h15M13 6l6 6-6 6"/></svg>')}${kc(c[0]=='macro'?'Una macro':SHORT[c[1]]||c[1],'x')}`:''}</div><dl class="facts" style="margin-top:0"><dt>${t('Ora fa')}</dt><dd>${esc(c?val(c):kn(label(S.sel)))}</dd><dt>${t('Tipo')}</dt><dd>${c?({key:t('Altro tasto'),combo:t('Combinazione'),media:t('Multimedia'),macro:t('Una macro'),off:t('Spento')})[c[0]]:t('Originale')}</dd></dl><div class="row wrap" style="margin-top:auto;gap:8px"><button class="btn" id="off" ${c?.[0]=='off'?'disabled':''}>${t('Disattiva')}</button><button class="btn" id="reset" ${c?'':'disabled'}>${t('Originale')}</button></div></section>
+<section class="panel"><header style="flex-wrap:wrap"><div class="tabs" style="flex:1" role="group" aria-label="${t('Categorie')}">${Object.keys(CATS).map(n=>`<button data-cat="${n}" aria-pressed="${!S.q&&n==g.cat}">${t(n)}</button>`).join('')}</div><input type="search" id="q" placeholder="${t('Cerca un tasto')}" aria-label="${t('Cerca un tasto')}" value="${esc(S.q)}" style="width:150px"></header><div class="row wrap" style="margin-bottom:12px;gap:8px"><span class="soft">${t('Insieme a')}</span><div class="mods" role="group" aria-label="${t('Tasti da tenere premuti')}">${MODK.map(m=>`<button data-mod="${m}" aria-pressed="${S.mods.includes(m)}">${m}</button>`).join('')}</div><div class="gap"></div><button class="btn" id="capk">${S.cap=='key'?t('Premi ora…'):t('Premi sulla tastiera')}</button></div><div class="scroll" id="cat">${g.html}</div><p class="soft" style="padding-top:8px;font-size:12.5px">${t('Clicca per assegnare a {0}, oppure trascina su un tasto qualsiasi.',esc(k))}</p></section></div>`}
+function pSnap(){const s=P().snap;return `<div class="h"><h1>${t('Snap Key')}</h1></div>${kb('snap')}<div class="grid g-snap"><section class="panel"><header><h2>${t('Coppie di tasti')}</h2>${S.pick==null?`<button class="btn" id="addpair">${ic('plus')}${t('Aggiungi coppia')}</button>`:`<b style="color:var(--acc)">${S.pick===''?t('Clicca il primo tasto'):t('Ora il tasto opposto a {0}',esc(kn(label(S.pick))))}</b><button class="btn" id="nopick">${t('Annulla')}</button>`}</header>${errOf('pair')}<div class="scroll">${s.pairs.map((q,i)=>`<div class="pair ${q.on&&s.on?'':'off'}" data-pair="${i}"><span class="row" style="gap:4px">${kc(label(q.a),'',`data-kk="${esc(label(q.a))}"`)}${kc(label(q.b),'',`data-kk="${esc(label(q.b))}"`)}</span><span class="out soft">${t('Tienili premuti per provare')}</span>${sw('pr-'+i,'',q.on,'',`aria-label="${t('Coppia {0} e {1}',esc(kn(label(q.a))),esc(kn(label(q.b))))}"`)}<button class="ib" data-delpair="${i}" aria-label="${t('Elimina coppia {0} e {1}',esc(kn(label(q.a))),esc(kn(label(q.b))))}" title="${t('Elimina')}">${ic('bin')}</button></div>`).join('')||`<div class="empty"><p>${t('Nessuna coppia. Aggiungine una con due tasti opposti, come A e D.')}</p></div>`}</div></section>
+<section class="panel"><header><h2>${t('Quando li premi insieme')}</h2></header><div class="scroll"><div class="sec" role="radiogroup" aria-label="${t('Quando li premi insieme')}">${MODES.map(([v,n,d])=>`<label class="opt"><input type="radio" name="mode" value="${v}" ${s.mode==v?'checked':''}><b style="font-weight:600">${t(n)}</b><small>${t(d)}</small></label>`).join('')}</div><p style="color:var(--warn)">${t('Alcuni giochi online la vietano: Counter-Strike 2, per esempio, ti espelle dalla partita. Usarla è una tua scelta, a tuo rischio.')}</p></div></section></div>`}
+function pMacro(){const m=M(),rec=S.cap=='rec';if(!m)return `<div class="h"><h1>${t('Macro')}</h1></div><section class="panel" style="flex:1"><div class="empty"><p>${t('Una macro è una fila di tasti che il PC preme al posto tuo.')}</p><button class="btn go" id="newm">${ic('plus')}${t('Nuova macro')}</button></div></section>`;
  const uses=D.profiles.flatMap(p=>Object.entries(p.map).filter(([,v])=>v[0]=='macro'&&v[1]==m.name).map(([k])=>[side(k),p.name])),id='m:'+S.mac;
- return `<div class="h"><h1>Macro</h1><div class="gap"></div><span style="color:var(--warn);font-size:12.5px">Alcuni giochi online vietano le macro: usarle è a tuo rischio.</span></div><div class="grid g-mac"><section class="panel"><header><h2>Le tue macro</h2><button class="ib" id="newm" aria-label="Nuova macro" title="Nuova macro">${ic('plus')}</button></header><div class="scroll" id="ml">${D.macros.map((a,i)=>`<button class="li" data-m="${i}" aria-pressed="${i==S.mac}"><span>${esc(a.name)}</span><small>${a.steps.length}</small></button>`).join('')}</div></section>
- <section class="panel"><header><input type="text" id="mname" value="${esc(m.name)}" maxlength="24" aria-label="Nome della macro" style="flex:1;font-weight:600;max-width:240px"><div class="gap"></div><button class="btn ${rec?'live':''}" id="rec">${ic(rec?'stop':'rec')}${rec?'Ferma':'Registra'}</button><button class="btn" id="play" ${m.steps.length&&!rec?'':'disabled'}>${ic('play')}Prova</button></header>
- ${rec?'<p style="color:var(--bad);font-weight:600;margin-bottom:8px">Sto registrando: premi i tasti nell’ordine che vuoi.</p>':''}
- ${m.steps.length?`<div class="scroll" id="steps">${m.steps.map((s,i)=>`<div class="st ${s[0]=='w'?'t':''}" data-s="${i}"><span class="grip" draggable="true" title="Trascina per spostare">${ic('grip')}</span><span class="n">${i+1}</span><span>${{d:'Premi',u:'Rilascia',w:'Aspetta'}[s[0]]}</span><span>${s[0]=='w'?`<input type="number" min="0" max="10000" value="${s[1]}" aria-label="Attesa in millisecondi, passaggio ${i+1}"> <span class="soft">ms</span>`:kc(s[1])}</span><span class="row" style="gap:0"><button class="ib" data-mv="-1" aria-label="Sposta su" title="Sposta su" ${i?'':'disabled'}>${ic('up')}</button><button class="ib" data-mv="1" aria-label="Sposta giù" title="Sposta giù" ${i<m.steps.length-1?'':'disabled'}>${ic('down')}</button><button class="ib" data-rm aria-label="Togli" title="Togli">${ic('x')}</button></span></div>`).join('')}</div>`:`<div class="empty"><p>${rec?'I passaggi compaiono qui.':'Premi Registra e digita i tasti: compaiono qui, uno per riga.'}</p></div>`}
- <div class="row wrap" style="padding-top:12px;gap:8px"><button class="btn" id="addk">${ic('plus')}${S.cap=='step'?'Premi il tasto…':'Tasto'}</button><button class="btn" id="addw">${ic('plus')}Attesa</button><div class="gap"></div><button class="btn" id="clr" ${m.steps.length?'':'disabled'}>Svuota</button></div></section>
- <section class="panel"><div class="scroll"><div class="sec"><h3>Attese quando registri</h3>${[['real','Come le digiti'],['fix','Sempre uguali'],['no','Nessuna']].map(([v,n])=>`<label class="opt"><input type="radio" name="delay" value="${v}" ${S.delay==v?'checked':''}><span>${n}${v=='fix'?` <input type="number" id="dms" min="0" max="10000" value="${S.ms}" aria-label="Attesa fissa in millisecondi" style="margin-left:4px;width:62px"> <span class="soft">ms</span>`:''}</span></label>`).join('')}<button class="btn" id="same" style="margin-top:8px" ${m.steps.some(s=>s[0]=='w')?'':'disabled'}>Porta tutte a ${S.ms} ms</button></div>
- <div class="sec"><h3>Ripetizioni</h3><label class="row"><input type="number" id="rep" min="1" max="999" value="${m.rep}" aria-label="Numero di ripetizioni"><span class="soft">${m.rep==1?'volta':'volte'}</span></label></div>
- <div class="sec"><h3>Scorciatoia</h3><p class="soft" style="margin-bottom:8px">Premila di nuovo per fermare la macro.</p>${keyBtn(shorts().find(s=>s.id==id))}${errOf(id)}</div>
- <div class="sec"><h3>Assegnata a</h3>${uses.map(u=>`<p>${esc(u[0])} <span class="soft">nel profilo ${esc(u[1])}</span></p>`).join('')||'<p class="soft">Nessun tasto. La assegni dalla sezione Tasti.</p>'}</div>
- <div class="sec row" style="gap:8px"><button class="btn" id="dupm">Duplica</button><button class="btn bad" id="delm">Elimina</button></div></div></section></div>`}
+ return `<div class="h"><h1>${t('Macro')}</h1><div class="gap"></div><span style="color:var(--warn);font-size:12.5px">${t('Alcuni giochi online vietano le macro: usarle è a tuo rischio.')}</span></div><div class="grid g-mac"><section class="panel"><header><h2>${t('Le tue macro')}</h2><button class="ib" id="newm" aria-label="${t('Nuova macro')}" title="${t('Nuova macro')}">${ic('plus')}</button></header><div class="scroll" id="ml">${D.macros.map((a,i)=>`<button class="li" data-m="${i}" aria-pressed="${i==S.mac}"><span>${esc(a.name)}</span><small>${a.steps.length}</small></button>`).join('')}</div></section>
+ <section class="panel"><header><input type="text" id="mname" value="${esc(m.name)}" maxlength="24" aria-label="${t('Nome della macro')}" style="flex:1;font-weight:600;max-width:240px"><div class="gap"></div><button class="btn ${rec?'live':''}" id="rec">${ic(rec?'stop':'rec')}${rec?t('Ferma'):t('Registra')}</button><button class="btn" id="play" ${m.steps.length&&!rec?'':'disabled'}>${ic('play')}${t('Prova')}</button></header>
+ ${rec?`<p style="color:var(--bad);font-weight:600;margin-bottom:8px">${t('Sto registrando: premi i tasti nell’ordine che vuoi.')}</p>`:''}
+ ${m.steps.length?`<div class="scroll" id="steps">${m.steps.map((s,i)=>`<div class="st ${s[0]=='w'?'t':''}" data-s="${i}"><span class="grip" draggable="true" title="${t('Trascina per spostare')}">${ic('grip')}</span><span class="n">${i+1}</span><span>${{d:t('Premi'),u:t('Rilascia'),w:t('Aspetta')}[s[0]]}</span><span>${s[0]=='w'?`<input type="number" min="0" max="10000" value="${s[1]}" aria-label="${t('Attesa in millisecondi, passaggio {0}',i+1)}"> <span class="soft">ms</span>`:kc(s[1])}</span><span class="row" style="gap:0"><button class="ib" data-mv="-1" aria-label="${t('Sposta su')}" title="${t('Sposta su')}" ${i?'':'disabled'}>${ic('up')}</button><button class="ib" data-mv="1" aria-label="${t('Sposta giù')}" title="${t('Sposta giù')}" ${i<m.steps.length-1?'':'disabled'}>${ic('down')}</button><button class="ib" data-rm aria-label="${t('Togli')}" title="${t('Togli')}">${ic('x')}</button></span></div>`).join('')}</div>`:`<div class="empty"><p>${rec?t('I passaggi compaiono qui.'):t('Premi Registra e digita i tasti: compaiono qui, uno per riga.')}</p></div>`}
+ <div class="row wrap" style="padding-top:12px;gap:8px"><button class="btn" id="addk">${ic('plus')}${S.cap=='step'?t('Premi il tasto…'):t('Tasto')}</button><button class="btn" id="addw">${ic('plus')}${t('Attesa')}</button><div class="gap"></div><button class="btn" id="clr" ${m.steps.length?'':'disabled'}>${t('Svuota')}</button></div></section>
+ <section class="panel"><div class="scroll"><div class="sec"><h3>${t('Attese quando registri')}</h3>${[['real','Come le digiti'],['fix','Sempre uguali'],['no','Nessuna']].map(([v,n])=>`<label class="opt"><input type="radio" name="delay" value="${v}" ${S.delay==v?'checked':''}><span>${t(n)}${v=='fix'?` <input type="number" id="dms" min="0" max="10000" value="${S.ms}" aria-label="${t('Attesa fissa in millisecondi')}" style="margin-left:4px;width:62px"> <span class="soft">ms</span>`:''}</span></label>`).join('')}<button class="btn" id="same" style="margin-top:8px" ${m.steps.some(s=>s[0]=='w')?'':'disabled'}>${t('Porta tutte a {0} ms',S.ms)}</button></div>
+ <div class="sec"><h3>${t('Ripetizioni')}</h3><label class="row"><input type="number" id="rep" min="1" max="999" value="${m.rep}" aria-label="${t('Numero di ripetizioni')}"><span class="soft">${m.rep==1?t('volta'):t('volte')}</span></label></div>
+ <div class="sec"><h3>${t('Scorciatoia')}</h3><p class="soft" style="margin-bottom:8px">${t('Premila di nuovo per fermare la macro.')}</p>${keyBtn(shorts().find(s=>s.id==id))}${errOf(id)}</div>
+ <div class="sec"><h3>${t('Assegnata a')}</h3>${uses.map(u=>`<p>${t('{0} <span class="soft">nel profilo {1}</span>',esc(u[0]),esc(u[1]))}</p>`).join('')||`<p class="soft">${t('Nessun tasto. La assegni dalla sezione Tasti.')}</p>`}</div>
+ <div class="sec row" style="gap:8px"><button class="btn" id="dupm">${t('Duplica')}</button><button class="btn bad" id="delm">${t('Elimina')}</button></div></div></section></div>`}
 const vol=(id,max,v)=>`<input type="range" id="${id}" min="0" max="${max}" value="${v}" style="--v:${v/max*100}%">`,SP=['Lenta','Media','Veloce'];
-function pLuci(){const p=P();return `<div class="h"><h1>Luci</h1></div>${kb('lit')}<div class="grid g-two"><section class="panel"><header><h2>Effetto</h2></header><div class="scroll"><div class="fx" role="group" aria-label="Effetto">${FX.map((f,i)=>`<button data-fx="${i}" aria-pressed="${p.lit&&i==p.fx}">${f}</button>`).join('')}</div></div></section><section class="panel"><header><h2>Regolazioni</h2></header><label class="sl"><span>Luminosità</span><output>${p.b} su 5</output>${vol('b',5,p.b)}</label>${p.lit&&p.fx?`<label class="sl"><span>Velocità</span><output>${SP[p.s]}</output>${vol('s',2,p.s)}</label>`:''}${p.lit?'':'<p>In questo profilo non hai ancora scelto un effetto: la tastiera tiene le luci che ha adesso.</p>'}<p class="soft" style="margin-top:auto">L’anteprima è indicativa: movimento e colori veri li decide la tastiera.</p></section></div>`}
-function pProf(){return `<div class="h"><h1>Profili</h1><div class="gap"></div><button class="btn go" id="newp">${ic('plus')}Nuovo profilo</button></div><section class="panel" style="flex:1"><div class="scroll"><table><thead><tr><th>Nome</th><th>Contenuto</th><th>Scorciatoia</th><th></th></tr></thead><tbody>${D.profiles.map((p,i)=>{const n=Object.keys(p.map).length;return `<tr class="${i==D.p?'cur':''}"><td><input type="text" data-pn="${i}" value="${esc(p.name)}" maxlength="24" aria-label="Nome del profilo" style="font-weight:600;width:100%;max-width:220px"></td><td class="soft">${n?n:'Nessun'} ${n>1?'tasti modificati':'tasto modificato'}, Snap Key ${p.snap.on?'acceso':'spento'}, ${p.lit?'luci '+FX[p.fx]:'luci non scelte'}</td><td>${p.key?`<kbd>${esc(p.key)}</kbd>`:'<span class="soft">Nessuna</span>'}</td><td class="r"><span class="row">${i==D.p?'<b style="color:var(--acc);padding:0 12px">In uso</b>':`<button class="btn" data-p="${i}">Usa</button>`}<button class="ib" data-dup="${i}" aria-label="Duplica ${esc(p.name)}" title="Duplica">${ic('copy')}</button><button class="ib" data-del="${i}" aria-label="Elimina ${esc(p.name)}" title="${D.profiles.length<2?'Serve almeno un profilo':'Elimina'}" ${D.profiles.length<2?'disabled':''}>${ic('bin')}</button></span></td></tr>`}).join('')}</tbody></table></div></section>`}
-function pImp(){return `<div class="h"><h1>Impostazioni</h1></div><div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)"><section class="panel"><div class="scroll"><div class="sec"><h2 class="t">Tema</h2><div class="seg" role="group" aria-label="Tema">${[['light','Chiaro'],['dark','Scuro'],['sys','Come Windows']].map(([v,n])=>`<button data-th="${v}" aria-pressed="${O.theme==v}">${n}</button>`).join('')}</div></div><div class="sec"><h2 class="t">Avvio</h2>${sw('auto','Apri all’avvio di Windows',ST.auto,'full')}${sw('tray','Parti ridotto vicino all’orologio',O.tray,'full')}<p class="soft" style="margin-top:8px">Macro, Snap Key e tasti modificati funzionano solo a programma aperto.</p></div><div class="sec"><h2 class="t">Giochi online</h2><p>Tutto resta attivo anche mentre giochi.</p><p style="color:var(--warn);margin-top:8px">Alcuni giochi vietano macro o Snap Key e possono espellerti o bannarti. Usarle è una tua scelta, a tuo rischio.</p></div><div class="sec"><h2 class="t">Copia di sicurezza</h2><div class="row"><button class="btn"  id="export">Esporta tutto</button><button class="btn" id="import">Importa</button></div></div><div class="sec"><h2 class="t">Tastiera</h2><p class="soft" style="margin-bottom:8px">${ST.dev=='none'?'DK61SE non trovata':esc(`${ST.name||'Tastiera senza nome'}, codice ${ST.pid}${ST.fw?', firmware '+ST.fw:''}`)}</p><div class="row wrap" style="gap:8px"><button class="btn bad" id="fab" ${ST.dev=='ready'?'':'disabled'}>Ripristina luci di fabbrica</button>${ST.dev=='ready'&&!ST.sim?'<button class="btn" id="forget">Non è questa</button>':''}</div></div></div></section>
-<section class="panel"><header><h2>Scorciatoie</h2></header><div class="scroll" id="sc"><table><tbody>${shorts().map(s=>`${s.g?`<tr><td class="gh" colspan="2">${s.g}</td></tr>`:''}<tr><td>${esc(s.n)}${errOf(s.id)}</td><td class="r">${keyBtn(s)}</td></tr>`).join('')}</tbody></table></div></section></div>`}
+function pLuci(){const p=P();return `<div class="h"><h1>${t('Luci')}</h1></div>${kb('lit')}<div class="grid g-two"><section class="panel"><header><h2>${t('Effetto')}</h2></header><div class="scroll"><div class="fx" role="group" aria-label="${t('Effetto')}">${FX.map((f,i)=>`<button data-fx="${i}" aria-pressed="${p.lit&&i==p.fx}">${t(f)}</button>`).join('')}</div></div></section><section class="panel"><header><h2>${t('Regolazioni')}</h2></header><label class="sl"><span>${t('Luminosità')}</span><output>${t('{0} su 5',p.b)}</output>${vol('b',5,p.b)}</label>${p.lit&&p.fx?`<label class="sl"><span>${t('Velocità')}</span><output>${t(SP[p.s])}</output>${vol('s',2,p.s)}</label>`:''}${p.lit?'':`<p>${t('In questo profilo non hai ancora scelto un effetto: la tastiera tiene le luci che ha adesso.')}</p>`}<p class="soft" style="margin-top:auto">${t('L’anteprima è indicativa: movimento e colori veri li decide la tastiera.')}</p></section></div>`}
+function pProf(){return `<div class="h"><h1>${t('Profili')}</h1><div class="gap"></div><button class="btn go" id="newp">${ic('plus')}${t('Nuovo profilo')}</button></div><section class="panel" style="flex:1"><div class="scroll"><table><thead><tr><th>${t('Nome')}</th><th>${t('Contenuto')}</th><th>${t('Scorciatoia')}</th><th></th></tr></thead><tbody>${D.profiles.map((p,i)=>{const n=Object.keys(p.map).length;return `<tr class="${i==D.p?'cur':''}"><td><input type="text" data-pn="${i}" value="${esc(p.name)}" maxlength="24" aria-label="${t('Nome del profilo')}" style="font-weight:600;width:100%;max-width:220px"></td><td class="soft">${[n?t(n>1?'{0} tasti modificati':'{0} tasto modificato',n):t('Nessun tasto modificato'),t(p.snap.on?'Snap Key acceso':'Snap Key spento'),p.lit?t('luci {0}',t(FX[p.fx])):t('luci non scelte')].join(', ')}</td><td>${p.key?`<kbd>${esc(kn(p.key))}</kbd>`:`<span class="soft">${t('Nessuna')}</span>`}</td><td class="r"><span class="row">${i==D.p?`<b style="color:var(--acc);padding:0 12px">${t('In uso')}</b>`:`<button class="btn" data-p="${i}">${t('Usa')}</button>`}<button class="ib" data-dup="${i}" aria-label="${t('Duplica {0}',esc(p.name))}" title="${t('Duplica')}">${ic('copy')}</button><button class="ib" data-del="${i}" aria-label="${t('Elimina {0}',esc(p.name))}" title="${D.profiles.length<2?t('Serve almeno un profilo'):t('Elimina')}" ${D.profiles.length<2?'disabled':''}>${ic('bin')}</button></span></td></tr>`}).join('')}</tbody></table></div></section>`}
+function pImp(){return `<div class="h"><h1>${t('Impostazioni')}</h1></div><div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)"><section class="panel"><div class="scroll"><div class="sec"><h2 class="t">${t('Lingua')}</h2><div class="seg" role="group" aria-label="${t('Lingua')}">${LANGS.map(([v,n])=>`<button data-lang="${v}" lang="${v}" aria-pressed="${O.lang==v}">${n}</button>`).join('')}</div></div><div class="sec"><h2 class="t">${t('Tema')}</h2><div class="seg" role="group" aria-label="${t('Tema')}">${[['light','Chiaro'],['dark','Scuro'],['sys','Come Windows']].map(([v,n])=>`<button data-th="${v}" aria-pressed="${O.theme==v}">${t(n)}</button>`).join('')}</div></div><div class="sec"><h2 class="t">${t('Avvio')}</h2>${sw('auto',t('Apri all’avvio di Windows'),ST.auto,'full')}${sw('tray',t('Parti ridotto vicino all’orologio'),O.tray,'full')}<p class="soft" style="margin-top:8px">${t('Macro, Snap Key e tasti modificati funzionano solo a programma aperto.')}</p></div><div class="sec"><h2 class="t">${t('Giochi online')}</h2><p>${t('Tutto resta attivo anche mentre giochi.')}</p><p style="color:var(--warn);margin-top:8px">${t('Alcuni giochi vietano macro o Snap Key e possono espellerti o bannarti. Usarle è una tua scelta, a tuo rischio.')}</p></div><div class="sec"><h2 class="t">${t('Copia di sicurezza')}</h2><div class="row"><button class="btn"  id="export">${t('Esporta tutto')}</button><button class="btn" id="import">${t('Importa')}</button></div></div><div class="sec"><h2 class="t">${t('Tastiera')}</h2><p class="soft" style="margin-bottom:8px">${ST.dev=='none'?t('DK61SE non trovata'):esc(t('{0}, codice {1}',ST.name||t('Tastiera senza nome'),ST.pid)+(ST.fw?t(', firmware {0}',ST.fw):''))}</p><div class="row wrap" style="gap:8px"><button class="btn bad" id="fab" ${ST.dev=='ready'?'':'disabled'}>${t('Ripristina luci di fabbrica')}</button>${ST.dev=='ready'&&!ST.sim?`<button class="btn" id="forget">${t('Non è questa')}</button>`:''}</div></div></div></section>
+<section class="panel"><header><h2>${t('Scorciatoie')}</h2></header><div class="scroll" id="sc"><table><tbody>${shorts().map(s=>`${s.g?`<tr><td class="gh" colspan="2">${s.g}</td></tr>`:''}<tr><td>${esc(s.n)}${errOf(s.id)}</td><td class="r">${keyBtn(s)}</td></tr>`).join('')}</tbody></table></div></section></div>`}
 const PAGES={Tasti:pTasti,'Snap Key':pSnap,Macro:pMacro,Luci:pLuci,Profili:pProf,Impostazioni:pImp};
-function draw(focus){const a=document.activeElement,at=a&&['k','p','n','cat','mod','v','m','fx','th','short','pn'].find(k=>a.dataset?.[k]!=null),f=focus||(a?.id?'#'+a.id:at?`[data-${at}="${CSS.escape(a.dataset[at])}"]`:null),sc=$$('.scroll[id],main').map(e=>[e.id,e.scrollTop]);
+function draw(focus){const a=document.activeElement,at=a&&['k','p','n','cat','mod','v','m','fx','th','lang','short','pn'].find(k=>a.dataset?.[k]!=null),f=focus||(a?.id?'#'+a.id:at?`[data-${at}="${CSS.escape(a.dataset[at])}"]`:null),sc=$$('.scroll[id],main').map(e=>[e.id,e.scrollTop]);
  document.documentElement.dataset.theme=O.theme=='sys'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):O.theme;
+ if(document.documentElement.lang!=O.lang){document.documentElement.lang=O.lang;$('#nav').ariaLabel=t('Sezioni');$('#dlg').innerHTML=dlgH()}
  $('#nav').innerHTML=navH();$('#top').innerHTML=topH();$('#main').innerHTML=PAGES[S.page]();
- const n=$('#msg'),w=ST.rival?'È aperto anche il vecchio programma della tastiera (ShinetekTools). Chiudilo: due programmi insieme si disturbano.':ST.dev=='none'?'DK61SE non trovata. Collegala con il cavo USB: puoi intanto preparare profili e macro.':ST.dev=='found'?`Ho trovato “${ST.name||'tastiera senza nome'}” (codice ${ST.pid}). È la tua DK61SE? Finché non confermi non le invio niente.`:'';
- n.hidden=!w&&!ST.sus;n.className='msg'+(w?' w':'');n.innerHTML=w?`<span>${esc(w)}</span><div class="gap"></div>${!ST.rival&&ST.dev=='found'?'<button class="btn go" id="confirm">Sì, è la mia</button>':''}`:'Tutto sospeso: la tastiera funziona come appena comprata.';
+ const n=$('#msg'),w=ST.rival?t('È aperto anche il vecchio programma della tastiera (ShinetekTools). Chiudilo: due programmi insieme si disturbano.'):ST.dev=='none'?t('DK61SE non trovata. Collegala con il cavo USB: puoi intanto preparare profili e macro.'):ST.dev=='found'?t('Ho trovato “{0}” (codice {1}). È la tua DK61SE? Finché non confermi non le invio niente.',ST.name||t('Tastiera senza nome'),ST.pid):'';
+ n.hidden=!w&&!ST.sus;n.className='msg'+(w?' w':'');n.innerHTML=w?`<span>${esc(w)}</span><div class="gap"></div>${!ST.rival&&ST.dev=='found'?`<button class="btn go" id="confirm">${t('Sì, è la mia')}</button>`:''}`:t('Tutto sospeso: la tastiera funziona come appena comprata.');
  sc.forEach(([i,t])=>{const e=$('#'+i);if(e)e.scrollTop=t});held.clear();
  if(f){const e=$(f);e?.focus({preventScroll:true});if(focus&&e?.select)e.select()}if(S.page=='Luci')lights();sync();pause()}
 
@@ -210,15 +461,15 @@ function light(f,t,x,y,i){const hue=x*285,cx=x-.5,cy=(y-.5)*.36,d=Math.hypot(cx,
 let raf;function lights(){cancelAnimationFrame(raf);const ks=$$('#kb .k'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,step=ms=>{if(S.page!='Luci'||!ks[0]?.isConnected)return;const p=P(),t=ms/1000*[.55,1,1.9][p.s]+3;ks.forEach((e,i)=>{const[l,h]=light(p.fx,t,POS[i].x,POS[i].y,i);e.style.setProperty('--l',(p.lit?l*p.b/5:0).toFixed(3));e.style.setProperty('--hue',((h%360+360)%360).toFixed(0))});if(!still)raf=requestAnimationFrame(step)};step(performance.now())}
 
 const stop=()=>{S.cap=S.pick=S.err=null};
-function assign(id,ty,v){commit();if(ty=='key'&&S.mods.length){ty='combo';v=[...S.mods,v].join(' + ')}P().map[id]=[ty,v];S.sel=id;S.cat=S.q?null:S.cat||catalog().cat;toast(side(id)+' ora fa: '+v)}
-function addProfile(base){commit();const names=D.profiles.map(p=>p.name);let n=D.profiles.length+1,name=base?base.name.slice(0,16)+' copia':'Profilo '+n;while(names.includes(name))name=(base?base.name.slice(0,14)+' copia ':'Profilo ')+(++n);const used=shorts().map(s=>s.o[s.k]),free=[1,2,3,4,5,6,7,8,9].map(i=>'Ctrl + Alt + '+i).find(k=>!used.includes(k))||'';const p=base?clone(base):prof('',{},0,4,1,false,'');p.name=name;p.key=free;D.profiles.push(p);D.p=D.profiles.length-1;stop();S.menu=false;S.page='Profili';draw(`[data-pn="${D.p}"]`);$(`[data-pn="${D.p}"]`).scrollIntoView({block:'nearest'})}
-function pickKey(id){const s=P().snap;if(S.pick==id||s.pairs.some(q=>q.a==id||q.b==id)){S.err={id:'pair',t:label(id)+' è già in una coppia. Scegline un altro.'};return}S.err=null;if(S.pick==='')S.pick=id;else{commit();s.pairs.push({a:S.pick,b:id,on:true});S.pick=null}}
+function assign(id,ty,v){commit();if(ty=='key'&&S.mods.length){ty='combo';v=[...S.mods,v].join(' + ')}P().map[id]=[ty,v];S.sel=id;S.cat=S.q?null:S.cat||catalog().cat;toast(t('{0} ora fa: {1}',side(id),val([ty,v])))}
+function addProfile(base){commit();const names=D.profiles.map(p=>p.name);let n=D.profiles.length+1,name=base?t('{0} copia',base.name.slice(0,16)):t('Profilo {0}',n);while(names.includes(name))name=base?t('{0} copia',base.name.slice(0,14))+' '+(++n):t('Profilo {0}',++n);const used=shorts().map(s=>s.o[s.k]),free=[1,2,3,4,5,6,7,8,9].map(i=>'Ctrl + Alt + '+i).find(k=>!used.includes(k))||'';const p=base?clone(base):prof('',{},0,4,1,false,'');p.name=name;p.key=free;D.profiles.push(p);D.p=D.profiles.length-1;stop();S.menu=false;S.page='Profili';draw(`[data-pn="${D.p}"]`);$(`[data-pn="${D.p}"]`).scrollIntoView({block:'nearest'})}
+function pickKey(id){const s=P().snap;if(S.pick==id||s.pairs.some(q=>q.a==id||q.b==id)){S.err={id:'pair',t:t('{0} è già in una coppia. Scegline un altro.',kn(label(id)))};return}S.err=null;if(S.pick==='')S.pick=id;else{commit();s.pairs.push({a:S.pick,b:id,on:true});S.pick=null}}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(S.menu&&!e.target.closest('.menu')){S.menu=false;draw()}return}if(b.disabled)return;const d=b.dataset,s=P().snap,wasMenu=S.menu;S.menu=false;
  if(d.n){stop();S.page=d.n}else if(d.p!=null){stop();D.p=+d.p;S.cat=null}else if(d.k){if(S.page=='Snap Key')pickKey(d.k);else{stop();S.sel=d.k;S.cat=null}}
  else if(d.cat){S.cat=d.cat;S.q=''}else if(d.mod)S.mods=MODK.filter(m=>S.mods.includes(m)!=(m==d.mod));else if(d.v!=null)assign(S.sel,d.ty,d.v);
- else if(d.m!=null){stop();S.mac=+d.m}else if(d.fx!=null){commit();P().fx=+d.fx;P().lit=true}else if(d.th){O.theme=d.th;post('opt',O)}
+ else if(d.m!=null){stop();S.mac=+d.m}else if(d.fx!=null){commit();P().fx=+d.fx;P().lit=true}else if(d.th){O.theme=d.th;post('opt',O)}else if(d.lang){O.lang=d.lang;post('opt',O)}
  else if(d.short){stop();S.cap=d.short;b.blur()}else if(d.clear){commit();const x=shorts().find(q=>q.id==d.clear);x.o[x.k]='';S.err=null}
- else if(d.dup)return addProfile(D.profiles[d.dup]);else if(d.del){commit();const n=D.profiles[d.del].name;D.profiles.splice(d.del,1);if(D.p>=+d.del)D.p=Math.max(0,D.p-1);toast(n+' eliminato. Puoi annullare in alto.')}
+ else if(d.dup)return addProfile(D.profiles[d.dup]);else if(d.del){commit();const n=D.profiles[d.del].name;D.profiles.splice(d.del,1);if(D.p>=+d.del)D.p=Math.max(0,D.p-1);toast(t('{0} eliminato. Puoi annullare in alto.',n))}
  else if(d.delpair){commit();s.pairs.splice(d.delpair,1)}else if(b.id.startsWith('pr-')){commit();const q=s.pairs[b.id.slice(3)];q.on=!q.on}
  else if(d.mv){const i=+b.closest('.st').dataset.s;move(i,i+ +d.mv)}else if(d.rm!=null){commit();M().steps.splice(b.closest('.st').dataset.s,1)}
  else switch(b.id){
@@ -228,9 +479,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){
  case'capk':S.cap=S.cap=='key'?null:'key';draw();document.activeElement?.blur();return;
  case'off':commit();P().map[S.sel]=['off','Disattivato'];break;case'reset':commit();delete P().map[S.sel];break;
  case'addpair':S.pick='';S.err=null;break;case'nopick':S.pick=S.err=null;break;
- case'newm':{commit();stop();let n=D.macros.length+1;while(D.macros.some(m=>m.name=='Macro '+n))n++;D.macros.push({name:'Macro '+n,rep:1,key:'',steps:[]});S.mac=D.macros.length-1;return draw('#mname')}
- case'dupm':{commit();const m=clone(M());let n=m.name.slice(0,16)+' copia',i=2;const o=n;while(D.macros.some(x=>x.name==n))n=o+' '+i++;m.name=n;m.key='';D.macros.push(m);S.mac=D.macros.length-1;break}
- case'delm':{commit();stop();const n=M().name;D.profiles.forEach(p=>{for(const k in p.map)if(p.map[k][0]=='macro'&&p.map[k][1]==n)delete p.map[k]});D.macros.splice(S.mac,1);S.mac=Math.max(0,S.mac-1);toast(n+' eliminata. Puoi annullare in alto.');break}
+ case'newm':{commit();stop();let n=D.macros.length+1;while(D.macros.some(m=>m.name==t('Macro {0}',n)))n++;D.macros.push({name:t('Macro {0}',n),rep:1,key:'',steps:[]});S.mac=D.macros.length-1;return draw('#mname')}
+ case'dupm':{commit();const m=clone(M());let n=t('{0} copia',m.name.slice(0,16)),i=2;const o=n;while(D.macros.some(x=>x.name==n))n=o+' '+i++;m.name=n;m.key='';D.macros.push(m);S.mac=D.macros.length-1;break}
+ case'delm':{commit();stop();const n=M().name;D.profiles.forEach(p=>{for(const k in p.map)if(p.map[k][0]=='macro'&&p.map[k][1]==n)delete p.map[k]});D.macros.splice(S.mac,1);S.mac=Math.max(0,S.mac-1);toast(t('{0} eliminato. Puoi annullare in alto.',n));break}
  case'rec':S.err=null;if(S.cap=='rec')S.cap=null;else{commit();S.cap='rec';last=0}draw();document.activeElement?.blur();return;
  case'addk':S.cap=S.cap=='step'?null:'step';draw();document.activeElement?.blur();return;case'addw':commit();M().steps.push(['w',S.ms]);tail();return;
  case'clr':commit();M().steps=[];break;case'same':commit();M().steps.forEach(x=>{if(x[0]=='w')x[1]=S.ms});break;case'play':return play();
@@ -245,31 +496,31 @@ document.addEventListener('drop',e=>{const t=over(e);if(!t)return;e.preventDefau
 
 const held=new Map();let last=0;
 const winner=(a,b,mode)=>{const x=held.get(a),y=held.get(b);if(x==null)return y==null?null:b;if(y==null)return a;return mode=='none'?null:(x<y)==(mode=='last')?b:a};
-function showSnap(){const s=P().snap;$$('.pair').forEach(r=>{const q=s.pairs[r.dataset.pair],a=label(q.a),b=label(q.b),live=s.on&&q.on&&!ST.sus,w=live?winner(a,b,s.mode):null,any=held.has(a)||held.has(b);$$('.kc',r).forEach(c=>{const k=c.dataset.kk;c.classList.toggle('dn',held.has(k));c.classList.toggle('x',live?w==k:held.has(k))});$('.out',r).textContent=!any?'Tienili premuti per provare':!live?'Spento: passano così come li premi':w?'Al gioco arriva '+w:'Al gioco non arriva niente'})}
+function showSnap(){const s=P().snap;$$('.pair').forEach(r=>{const q=s.pairs[r.dataset.pair],a=label(q.a),b=label(q.b),live=s.on&&q.on&&!ST.sus,w=live?winner(a,b,s.mode):null,any=held.has(a)||held.has(b);$$('.kc',r).forEach(c=>{const k=c.dataset.kk;c.classList.toggle('dn',held.has(k));c.classList.toggle('x',live?w==k:held.has(k))});$('.out',r).textContent=!any?t('Tienili premuti per provare'):!live?t('Spento: passano così come li premi'):w?t('Al gioco arriva {0}',kn(w)):t('Al gioco non arriva niente')})}
 const RES=['Alt + F4','Alt + Tab','Win + L','Ctrl + C','Ctrl + V','Ctrl + X','Ctrl + Z','Ctrl + Alt + Canc'];
 const KNOWN=new Set([...Object.values(CATS).filter(c=>c[0]=='key').flatMap(c=>c[1])]);
 function onKey(e){const down=e.type=='keydown',n=nameOf(e),typing=e.target.matches?.('input:not([type=checkbox]):not([type=radio]):not([type=range]),select');
- if(S.cap&&!typing&&!KNOWN.has(n)){e.preventDefault();if(down&&!e.repeat)toast('Questo tasto non si può usare');return}
+ if(S.cap&&!typing&&!KNOWN.has(n)){e.preventDefault();if(down&&!e.repeat)toast(t('Questo tasto non si può usare'));return}
  if(S.cap=='key'){if(down){e.preventDefault();S.cap=null;assign(S.sel,'key',n);draw()}return}
  if(S.cap=='step'){if(down){e.preventDefault();S.cap=null;commit();M().steps.push(['d',n],['w',S.ms],['u',n]);tail()}return}
  if(S.cap=='rec'&&!typing){e.preventDefault();if(e.repeat)return;const t=performance.now(),s=M().steps;if(!down&&!s.some(x=>x[0]=='d'&&x[1]==n))return;if(last&&S.delay!='no')s.push(['w',S.delay=='fix'?S.ms:Math.round(t-last)]);last=t;s.push([down?'d':'u',n]);tail();return}
  if(S.cap&&S.cap!='rec'){e.preventDefault();if(!down||MODK.includes(n))return;const id=S.cap,c=combo(e);S.cap=null;if(c=='Esc'){S.err=null;return draw(`[data-short="${id}"]`)}const all=shorts(),me=all.find(s=>s.id==id),dup=all.find(s=>s.id!=id&&s.o[s.k]==c);
-  if(!c.includes(' + ')&&!/^F\d+$/.test(n))S.err={id,t:'Aggiungi Ctrl, Alt o Win, altrimenti partirebbe mentre scrivi.'};else if(/^Shift \+ .$/.test(c))S.err={id,t:'Shift da solo serve per le maiuscole: aggiungi Ctrl o Alt.'};else if(RES.includes(c))S.err={id,t:c+' la usa già Windows. Scegline un’altra.'};else if(dup)S.err={id,t:c+' è già di “'+dup.n+'”. Scegline un’altra.'};else{commit();me.o[me.k]=c;S.err=null}return draw(`[data-short="${id}"]`)}
+  if(!c.includes(' + ')&&!/^F\d+$/.test(n))S.err={id,t:t('Aggiungi Ctrl, Alt o Win, altrimenti partirebbe mentre scrivi.')};else if(/^Shift \+ .$/.test(c))S.err={id,t:t('Shift da solo serve per le maiuscole: aggiungi Ctrl o Alt.')};else if(RES.includes(c))S.err={id,t:t('{0} la usa già Windows. Scegline un’altra.',kn(c))};else if(dup)S.err={id,t:t('{0} è già di “{1}”. Scegline un’altra.',kn(c),dup.n)};else{commit();me.o[me.k]=c;S.err=null}return draw(`[data-short="${id}"]`)}
  if(down&&n=='Esc'&&S.menu){S.menu=false;return draw('#menu')}
  if(down&&!typing&&e.ctrlKey&&!e.altKey&&(n=='Z'||n=='Y')){e.preventDefault();n=='Z'?travel(past,future):travel(future,past);return draw()}
  if(S.page=='Snap Key'&&!typing&&!e.ctrlKey&&!e.altKey&&P().snap.pairs.some(q=>label(q.a)==n||label(q.b)==n)){if(down){if(!held.has(n))held.set(n,performance.now())}else held.delete(n);showSnap()}}
 addEventListener('keydown',onKey);addEventListener('keyup',onKey);addEventListener('blur',()=>{held.clear();if(S.page=='Snap Key')showSnap();pause()});addEventListener('focus',pause);
-let slide=null;document.addEventListener('input',e=>{const t=e.target,i=t.id;if(i=='b'||i=='s'){if(slide!=i){commit();slide=i}P()[i]=+t.value;P().lit=true;sync();t.style.setProperty('--v',t.value/t.max*100+'%');t.previousElementSibling.textContent=i=='b'?t.value+' su 5':SP[t.value]}else if(i=='q'){S.q=t.value;$('#cat').innerHTML=catalog().html}});
-document.addEventListener('change',e=>{const t=e.target,num=()=>Math.round(Math.max(+t.min,Math.min(+t.max,+t.value||0)));
- if(t.name=='mode'){commit();P().snap.mode=t.value}else if(t.name=='delay')S.delay=t.value;else if(t.id=='dms'){S.ms=num();S.delay='fix'}
- else if(t.id=='b'||t.id=='s')slide=null;else if(t.id=='rep'){commit();M().rep=num()}else if(t.closest('.st')){commit();M().steps[t.closest('.st').dataset.s][1]=num()}
- else if(t.dataset.pn){const n=t.value.trim();if(n&&n!=D.profiles[t.dataset.pn].name){commit();D.profiles[t.dataset.pn].name=n}}
- else if(t.id=='mname'){const m=M(),o=m.name,n=t.value.trim();if(n==o)return;if(!n||D.macros.some(x=>x!=m&&x.name==n))toast(n?'C’è già una macro con questo nome':'Il nome non può essere vuoto');else{commit();m.name=n;D.profiles.forEach(p=>Object.values(p.map).forEach(v=>{if(v[0]=='macro'&&v[1]==o)v[1]=n}))}}else return;
+let slide=null;document.addEventListener('input',e=>{const el=e.target,i=el.id;if(i=='b'||i=='s'){if(slide!=i){commit();slide=i}P()[i]=+el.value;P().lit=true;sync();el.style.setProperty('--v',el.value/el.max*100+'%');el.previousElementSibling.textContent=i=='b'?t('{0} su 5',el.value):t(SP[el.value])}else if(i=='q'){S.q=el.value;$('#cat').innerHTML=catalog().html}});
+document.addEventListener('change',e=>{const el=e.target,num=()=>Math.round(Math.max(+el.min,Math.min(+el.max,+el.value||0)));
+ if(el.name=='mode'){commit();P().snap.mode=el.value}else if(el.name=='delay')S.delay=el.value;else if(el.id=='dms'){S.ms=num();S.delay='fix'}
+ else if(el.id=='b'||el.id=='s')slide=null;else if(el.id=='rep'){commit();M().rep=num()}else if(el.closest('.st')){commit();M().steps[t.closest('.st').dataset.s][1]=num()}
+ else if(el.dataset.pn){const n=el.value.trim();if(n&&n!=D.profiles[t.dataset.pn].name){commit();D.profiles[t.dataset.pn].name=n}}
+ else if(el.id=='mname'){const m=M(),o=m.name,n=el.value.trim();if(n==o)return;if(!n||D.macros.some(x=>x!=m&&x.name==n))toast(n?t('C’è già una macro con questo nome'):t('Il nome non può essere vuoto'));else{commit();m.name=n;D.profiles.forEach(p=>Object.values(p.map).forEach(v=>{if(v[0]=='macro'&&v[1]==o)v[1]=n}))}}else return;
  setTimeout(draw)});
-chrome.webview.addEventListener('message',({data:{t,v}})=>{
- if(t=='toast')return toast(v);
- if(t=='init'){D=v.d;O=v.o;ST=v.s;sentD=JSON.stringify(D)}else if(t=='state')ST=v;else if(t=='data'){D=v;sentD=JSON.stringify(D);S.mac=Math.max(0,Math.min(S.mac,D.macros.length-1))}
- const a=document.activeElement;if(t=='state'&&a?.matches?.('input[type=text],input[type=number],input[type=search],input[type=range]')){const x=a.value;draw();if(document.activeElement?.id==a.id&&a.id)document.activeElement.value=x}else draw()});
+chrome.webview.addEventListener('message',({data:{t:ty,v}})=>{
+ if(ty=='toast')return toast(v);
+ if(ty=='init'){D=v.d;O=v.o;ST=v.s;sentD=JSON.stringify(D)}else if(ty=='state')ST=v;else if(ty=='data'){D=v;sentD=JSON.stringify(D);S.mac=Math.max(0,Math.min(S.mac,D.macros.length-1))}
+ const a=document.activeElement;if(ty=='state'&&a?.matches?.('input[type=text],input[type=number],input[type=search],input[type=range]')){const x=a.value;draw();if(document.activeElement?.id==a.id&&a.id)document.activeElement.value=x}else draw()});
 matchMedia('(prefers-color-scheme:light)').addEventListener('change',()=>D&&draw());
 post('ready');
 </script>

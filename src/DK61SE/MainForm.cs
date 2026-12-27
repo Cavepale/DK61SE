@@ -18,7 +18,7 @@ namespace DK61SE
 
         public MainForm(App app, Icon icon)
         {
-            this.app = app; Icon = icon; Text = app.Sim ? "DK61SE (simulazione)" : "DK61SE";
+            this.app = app; Icon = icon; Text = app.Sim ? "DK61SE (" + L.T("simulazione") + ")" : "DK61SE";
             AutoScaleMode = AutoScaleMode.Dpi; AutoScaleDimensions = new SizeF(96, 96);
             ClientSize = new Size(1280, 800); MinimumSize = new Size(900, 640); StartPosition = FormStartPosition.CenterScreen;
             var area = Screen.PrimaryScreen.WorkingArea; if (Width > area.Width || Height > area.Height) WindowState = FormWindowState.Maximized;
@@ -49,7 +49,7 @@ namespace DK61SE
             }
             catch (WebView2RuntimeNotFoundException)
             {
-                MessageBox.Show(this, "Per mostrare la finestra serve WebView2, il componente gratuito di Microsoft già presente in Windows 11 e nella maggior parte dei PC con Windows 10.\n\nCercalo su microsoft.com come \"WebView2 Runtime\", installalo e riapri il programma.", "DK61SE", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, L.T("Per mostrare la finestra serve WebView2, il componente gratuito di Microsoft già presente in Windows 11 e nella maggior parte dei PC con Windows 10.\n\nCercalo su microsoft.com come \"WebView2 Runtime\", installalo e riapri il programma."), "DK61SE", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Close(); return;
             }
             catch (Exception) when (IsDisposed) { return; }
@@ -58,7 +58,7 @@ namespace DK61SE
             c.NewWindowRequested += (o, e) => e.Handled = true;
             bool loaded = false;
             c.NavigationStarting += (o, e) => { if (loaded) e.Cancel = true; loaded = true; };
-            c.WebMessageReceived += (o, e) => { try { Receive(Store.Parse<Dictionary<string, object>>(e.WebMessageAsJson)); } catch (Exception x) when (x is ArgumentException || x is InvalidOperationException || x is KeyNotFoundException || x is InvalidCastException) { Toast("Questa modifica non è stata salvata"); } };
+            c.WebMessageReceived += (o, e) => { try { Receive(Store.Parse<Dictionary<string, object>>(e.WebMessageAsJson)); } catch (Exception x) when (x is ArgumentException || x is InvalidOperationException || x is KeyNotFoundException || x is InvalidCastException) { Toast(L.T("Questa modifica non è stata salvata")); } };
             using (var r = new StreamReader(typeof(MainForm).Assembly.GetManifestResourceStream("index.html"))) c.NavigateToString(r.ReadToEnd());
         }
 
