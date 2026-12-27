@@ -16,7 +16,7 @@ html:lang(zh){--font:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-seri
 *{box-sizing:border-box}
 html,body{margin:0;overflow-x:clip;height:100%}
 body{background:var(--bg);color:var(--ink);font:13.5px/1.45 var(--font);-webkit-font-smoothing:antialiased}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+body{-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;user-select:text}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 h1{font-size:20px;font-weight:600;letter-spacing:-.01em}h2{font-size:14.5px;font-weight:600}h3{font-size:13px;font-weight:600}h1,h2{text-wrap:balance}
 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -121,7 +121,7 @@ tr.cur td:first-child{box-shadow:inset 2px 0 0 var(--acc)}tbody tr:hover td{back
 .err{color:var(--bad);font-size:12.5px}
 .seg{display:inline-flex;background:var(--well);border-radius:6px;padding:2px}.seg button{height:28px;padding:0 12px;border-radius:5px;font-weight:500;color:var(--soft)}.seg [aria-pressed=true]{background:var(--hover);color:var(--ink);font-weight:600}
 dialog{border:0;border-radius:10px;background:var(--panel);color:var(--ink);width:400px;padding:24px;box-shadow:var(--shadow)}dialog::backdrop{background:var(--scrim)}
-.toast{position:fixed;z-index:9;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:600;padding:8px 16px;border-radius:6px;box-shadow:var(--shadow)}
+.toast{pointer-events:none;position:fixed;z-index:9;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:600;padding:8px 16px;border-radius:6px;box-shadow:var(--shadow)}
 @media(max-width:1080px){.app{grid-template-columns:64px minmax(0,1fr)}.nav{padding:8px}.nav h3,.it span,.dev div:last-child,.foot{display:none}.dev{grid-template-columns:1fr;padding:4px}.it{justify-content:center;padding:0}.g-mac{grid-template-columns:180px minmax(0,1fr)}.g-mac>:last-child{grid-column:1/-1}.g-keys{grid-template-columns:200px minmax(0,1fr)}.chip{padding:0 6px}.pick{min-width:0;flex:0 1 180px}.top{gap:4px}.gap{min-width:0}}
 @media(max-width:780px){.app{height:auto;grid-template-columns:minmax(0,1fr);padding:8px;gap:8px}.nav{flex-direction:row;overflow-x:auto}.dev{display:none}.it{min-width:44px}.top{flex-wrap:wrap}.pick{min-width:0;flex:1}.grid{grid-template-columns:minmax(0,1fr)!important}.panel{max-height:none}.scroll{max-height:420px}.kb{padding:4px}.k{height:34px;padding:1px}.k>span{padding:0 1px 3px}.k>span>span{font-size:10px}.k.m em,.k.x em{font-size:8.5px}.k sup{display:none}.pair{grid-template-columns:auto 1fr auto}.pair .out{display:none}}
 </style>
@@ -460,12 +460,13 @@ const updH=()=>{const u=ST.upd,v=esc(ST.ver),n=esc(ST.updVer),busy=u=='check'||u
 function pImp(){return `<div class="h"><h1>${t('Impostazioni')}</h1></div><div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)"><section class="panel"><div class="scroll"><div class="sec"><h2 class="t">${t('Lingua')}</h2><div class="seg" role="group" aria-label="${t('Lingua')}">${LANGS.map(([v,n])=>`<button data-lang="${v}" lang="${v}" aria-pressed="${O.lang==v}">${n}</button>`).join('')}</div></div><div class="sec"><h2 class="t">${t('Tema')}</h2><div class="seg" role="group" aria-label="${t('Tema')}">${[['light','Chiaro'],['dark','Scuro'],['sys','Come Windows']].map(([v,n])=>`<button data-th="${v}" aria-pressed="${O.theme==v}">${t(n)}</button>`).join('')}</div></div><div class="sec"><h2 class="t">${t('Avvio')}</h2>${sw('auto',t('Apri all’avvio di Windows'),ST.auto,'full')}${sw('tray',t('Parti ridotto vicino all’orologio'),O.tray,'full')}<p class="soft" style="margin-top:8px">${t('Macro, Snap Key e tasti modificati funzionano solo a programma aperto.')}</p></div>${updH()}<div class="sec"><h2 class="t">${t('Giochi online')}</h2><p>${t('Tutto resta attivo anche mentre giochi.')}</p><p style="color:var(--warn);margin-top:8px">${t('Alcuni giochi vietano macro o Snap Key e possono espellerti o bannarti. Usarle è una tua scelta, a tuo rischio.')}</p></div><div class="sec"><h2 class="t">${t('Copia di sicurezza')}</h2><div class="row"><button class="btn"  id="export">${t('Esporta tutto')}</button><button class="btn" id="import">${t('Importa')}</button></div></div><div class="sec"><h2 class="t">${t('Tastiera')}</h2><p class="soft" style="margin-bottom:8px">${ST.dev=='none'?t('DK61SE non trovata'):esc(t('{0}, codice {1}',ST.name||t('Tastiera senza nome'),ST.pid)+(ST.fw?t(', firmware {0}',ST.fw):''))}</p><div class="row wrap" style="gap:8px"><button class="btn bad" id="fab" ${ST.dev=='ready'?'':'disabled'}>${t('Ripristina luci di fabbrica')}</button>${ST.dev=='ready'&&!ST.sim?`<button class="btn" id="forget">${t('Non è questa')}</button>`:''}</div></div></div></section>
 <section class="panel"><header><h2>${t('Scorciatoie')}</h2></header><div class="scroll" id="sc"><table><tbody>${shorts().map(s=>`${s.g?`<tr><td class="gh" colspan="2">${s.g}</td></tr>`:''}<tr><td>${esc(s.n)}${errOf(s.id)}</td><td class="r">${keyBtn(s)}</td></tr>`).join('')}</tbody></table></div></section></div>`}
 const PAGES={Tasti:pTasti,'Snap Key':pSnap,Macro:pMacro,Luci:pLuci,Profili:pProf,Impostazioni:pImp};
-function draw(focus){const a=document.activeElement,at=a&&['k','p','n','cat','mod','v','m','fx','th','lang','short','pn'].find(k=>a.dataset?.[k]!=null),f=focus||(a?.id?'#'+a.id:at?`[data-${at}="${CSS.escape(a.dataset[at])}"]`:null),sc=$$('.scroll[id],main').map(e=>[e.id,e.scrollTop]);
+function draw(focus,keep){const a=document.activeElement,at=a&&['k','p','n','cat','mod','v','m','fx','th','lang','short','pn'].find(k=>a.dataset?.[k]!=null),f=focus||(a?.id?'#'+a.id:at?`[data-${at}="${CSS.escape(a.dataset[at])}"]`:null),sc=$$('.scroll[id],main').map(e=>[e.id,e.scrollTop]);
  document.documentElement.dataset.theme=O.theme=='sys'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):O.theme;
  if(document.documentElement.lang!=O.lang){document.documentElement.lang=O.lang;$('#nav').ariaLabel=t('Sezioni');$('#dlg').innerHTML=dlgH()}
- $('#nav').innerHTML=navH();$('#top').innerHTML=topH();$('#main').innerHTML=PAGES[S.page]();
+ $('#nav').innerHTML=navH();$('#top').innerHTML=topH();if(!keep)$('#main').innerHTML=PAGES[S.page]();
  const n=$('#msg'),w=ST.rival?t('È aperto anche il vecchio programma della tastiera (ShinetekTools). Chiudilo: due programmi insieme si disturbano.'):ST.dev=='none'?t('DK61SE non trovata. Collegala con il cavo USB: puoi intanto preparare profili e macro.'):ST.dev=='found'?t('Ho trovato “{0}” (codice {1}). È la tua DK61SE? Finché non confermi non le invio niente.',ST.name||t('Tastiera senza nome'),ST.pid):'';
  n.hidden=!w&&!ST.sus;n.className='msg'+(w?' w':'');n.innerHTML=w?`<span>${esc(w)}</span><div class="gap"></div>${!ST.rival&&ST.dev=='found'?`<button class="btn go" id="confirm">${t('Sì, è la mia')}</button>`:''}`:t('Tutto sospeso: la tastiera funziona come appena comprata.');
+ if(keep)return;
  sc.forEach(([i,t])=>{const e=$('#'+i);if(e)e.scrollTop=t});held.clear();
  if(f){const e=$(f);e?.focus({preventScroll:true});if(focus&&e?.select)e.select()}if(S.page=='Luci')lights();sync();pause()}
 
@@ -526,17 +527,21 @@ function onKey(e){const down=e.type=='keydown',n=nameOf(e),typing=e.target.match
  if(down&&!typing&&e.ctrlKey&&!e.altKey&&(n=='Z'||n=='Y')){e.preventDefault();n=='Z'?travel(past,future):travel(future,past);return draw()}
  if(S.page=='Snap Key'&&!typing&&!e.ctrlKey&&!e.altKey&&P().snap.pairs.some(q=>label(q.a)==n||label(q.b)==n)){if(down){if(!held.has(n))held.set(n,performance.now())}else held.delete(n);showSnap()}}
 addEventListener('keydown',onKey);addEventListener('keyup',onKey);addEventListener('blur',()=>{held.clear();if(S.page=='Snap Key')showSnap();pause()});addEventListener('focus',pause);
+/* Se si esce da un campo cliccando un pulsante, il ridisegno aspetta il rilascio del mouse: altrimenti il clic andrebbe perso. */
+let mouse=false,wait=false,old=false;const later=()=>{old=false;if(mouse)wait=true;else setTimeout(draw)};
+addEventListener('pointerdown',()=>mouse=true,true);for(const x of ['pointerup','pointercancel'])addEventListener(x,()=>{mouse=false;if(wait){wait=false;setTimeout(draw)}},true);
+document.addEventListener('focusout',()=>{if(old)later()});
 let slide=null;document.addEventListener('input',e=>{const el=e.target,i=el.id;if(i=='b'||i=='s'){if(slide!=i){commit();slide=i}P()[i]=+el.value;P().lit=true;sync();el.style.setProperty('--v',el.value/el.max*100+'%');el.previousElementSibling.textContent=i=='b'?t('{0} su 5',el.value):t(SP[el.value])}else if(i=='q'){S.q=el.value;$('#cat').innerHTML=catalog().html}});
 document.addEventListener('change',e=>{const el=e.target,num=()=>Math.round(Math.max(+el.min,Math.min(+el.max,+el.value||0)));
  if(el.name=='mode'){commit();P().snap.mode=el.value}else if(el.name=='delay')S.delay=el.value;else if(el.id=='dms'){S.ms=num();S.delay='fix'}
- else if(el.id=='b'||el.id=='s')slide=null;else if(el.id=='rep'){commit();M().rep=num()}else if(el.closest('.st')){commit();M().steps[t.closest('.st').dataset.s][1]=num()}
- else if(el.dataset.pn){const n=el.value.trim();if(n&&n!=D.profiles[t.dataset.pn].name){commit();D.profiles[t.dataset.pn].name=n}}
+ else if(el.id=='b'||el.id=='s')slide=null;else if(el.id=='rep'){commit();M().rep=num()}else if(el.closest('.st')){commit();M().steps[el.closest('.st').dataset.s][1]=num()}
+ else if(el.dataset.pn){const q=D.profiles[el.dataset.pn],n=el.value.trim();if(!n)toast(t('Il nome non può essere vuoto'));else if(n!=q.name){commit();q.name=n}}
  else if(el.id=='mname'){const m=M(),o=m.name,n=el.value.trim();if(n==o)return;if(!n||D.macros.some(x=>x!=m&&x.name==n))toast(n?t('C’è già una macro con questo nome'):t('Il nome non può essere vuoto'));else{commit();m.name=n;D.profiles.forEach(p=>Object.values(p.map).forEach(v=>{if(v[0]=='macro'&&v[1]==o)v[1]=n}))}}else return;
- setTimeout(draw)});
+ later()});
 chrome.webview.addEventListener('message',({data:{t:ty,v}})=>{
  if(ty=='toast')return toast(v);
  if(ty=='init'){D=v.d;O=v.o;ST=v.s;sentD=JSON.stringify(D)}else if(ty=='state')ST=v;else if(ty=='data'){D=v;sentD=JSON.stringify(D);S.mac=Math.max(0,Math.min(S.mac,D.macros.length-1))}
- const a=document.activeElement;if(ty=='state'&&a?.matches?.('input[type=text],input[type=number],input[type=search],input[type=range]')){const x=a.value;draw();if(document.activeElement?.id==a.id&&a.id)document.activeElement.value=x}else draw()});
+ const a=document.activeElement;if(ty=='state'&&a?.matches?.('input[type=text],input[type=number],input[type=search],input[type=range]')){draw(null,true);old=true}else draw()});
 matchMedia('(prefers-color-scheme:light)').addEventListener('change',()=>D&&draw());
 post('ready');
 </script>

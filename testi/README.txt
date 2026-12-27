@@ -1,10 +1,10 @@
 DK61SE - keyboard app
-Version 1.3 - github.com/Cavepale
+Version 1.4 - github.com/Cavepale
 ==================================
 
 INSTALL
 1. Close or uninstall the old keyboard software: the two interfere with each other.
-2. Open DK61SE-setup-v1.3.exe and press Install. Windows may warn that the publisher is unknown: the app has no paid digital signature.
+2. Open DK61SE-setup-v1.4.exe and press Install. Windows may warn that the publisher is unknown: the app has no paid digital signature.
 
 FIRST RUN, ONE STEP AT A TIME
 1. Connect the keyboard with the USB cable. "Found..." appears at the top. Nothing is sent to the keyboard until you confirm.

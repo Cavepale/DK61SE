@@ -1,10 +1,10 @@
 DK61SE - programma per la tastiera
-Versione 1.3 - github.com/Cavepale
+Versione 1.4 - github.com/Cavepale
 ==================================
 
 INSTALLAZIONE
 1. Chiudi o disinstalla il vecchio programma della tastiera: due insieme si disturbano.
-2. Apri DK61SE-setup-v1.3.exe e premi Installa. Windows può avvisare che l'autore è sconosciuto: succede perché il programma non ha una firma digitale a pagamento.
+2. Apri DK61SE-setup-v1.4.exe e premi Installa. Windows può avvisare che l'autore è sconosciuto: succede perché il programma non ha una firma digitale a pagamento.
 
 PRIMA PROVA, UN PASSO ALLA VOLTA
 1. Collega la tastiera con il cavo USB. In alto compare "Ho trovato...". Finché non confermi, il programma non le invia niente.
